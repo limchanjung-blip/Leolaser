@@ -2521,6 +2521,88 @@ section{padding-top:7.5rem;padding-bottom:3rem}
   .nav-links{grid-template-columns:repeat(12,1fr)!important}.nav-links li,.nav-links li:nth-child(7){grid-column:span 4!important}.nav-links li:nth-child(-n+4){grid-column:span 3!important}}
 @media(min-width:600px) and (max-width:900px) and (max-height:500px){.nav-links{grid-template-columns:repeat(7,1fr)!important}.nav-links li,.nav-links li:nth-child(n){grid-column:auto!important}}
 @media(max-width:768px){.hs-more{grid-template-columns:1fr;margin:.2rem 0 0;padding:.5rem 1.4rem .7rem}.hs-more::before{left:1.4rem;right:1.4rem}.hs-more>div{margin:0;display:flex;justify-content:space-between;align-items:baseline;padding:.62rem 0}.hs-more dd{margin:0;font-size:1.04rem}}
+/* ═══ 뉴모피즘 전체 (사용자 결정 12-24 : 홈페이지 전체가 뉴모피즘이어야 함 · 납작하게 만들지 말 것) ═══ */
+:root{--bg:#e8ebf0;--hair:rgba(60,68,92,.13);
+  --face:linear-gradient(145deg,#fcfcfe 0%,#eff1f5 45%,#e2e5ec 100%);--well:linear-gradient(145deg,#d9dde6 0%,#e4e7ed 55%,#eef0f4 100%);
+  --rim:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(120,128,152,.16);
+  --up:var(--rim),16px 18px 36px -8px rgba(84,93,120,.38),4px 5px 10px -3px rgba(84,93,120,.2),-12px -12px 28px rgba(255,255,255,.95);
+  --up-s:var(--rim),5px 6px 13px -3px rgba(84,93,120,.4),-4px -4px 10px rgba(255,255,255,.95);
+  --in:inset 4px 5px 11px rgba(92,101,126,.32),inset -4px -4px 9px rgba(255,255,255,.95);
+  --in-s:inset 2px 3px 5px rgba(92,101,126,.34),inset -2px -2px 5px #fff;
+  --dark:linear-gradient(145deg,#424856,#23272f);--dk:inset 0 1.5px 0 rgba(255,255,255,.22),6px 8px 16px -4px rgba(50,56,74,.55),-4px -4px 10px rgba(255,255,255,.95);
+  --ye:linear-gradient(145deg,#fff16a,#fee500 48%,#f0d300);--yk:inset 0 1.5px 0 rgba(255,255,255,.85),inset 0 -1.5px 1px rgba(150,120,0,.2),6px 8px 16px -4px rgba(84,93,120,.5),-4px -4px 10px rgba(255,255,255,.95)}
+body{background:linear-gradient(180deg,#f1f3f7 0,#e8ebf0 900px)}
+/* 머리 줄 */
+nav{background:linear-gradient(180deg,#f8f9fb,#eaedf2);backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:inset 0 -1px 0 #fff,0 10px 24px -10px rgba(84,93,120,.45)}
+.lg-t::before{width:3px;border-radius:3px;background:#dde0e8;box-shadow:var(--in-s)}
+@media(min-width:901px){.nav-links{gap:.75rem}.nav-links a,.nav-links a:hover,.nav-links a:active{border-radius:999px;padding:.68rem 1.12rem;transition:box-shadow .2s,color .2s}
+  .nav-links a{background:var(--face);box-shadow:var(--up-s)}.nav-links a:hover,.nav-links a:active{background:var(--well);box-shadow:var(--in-s);color:var(--laser)}.nav-links a::after{display:none}}
+/* 단추 */
+.kakao-fixed,.kakao-fixed:hover,.kbtn,.mobile-bar a.k,.nav-kakao-bar{background:var(--ye);box-shadow:var(--yk)}
+.kbtn:hover{filter:brightness(1.02)}.kbtn:active{box-shadow:inset 3px 4px 8px rgba(120,96,0,.4),inset -2px -2px 5px rgba(255,255,255,.6)}
+#teamGo,#teamGo:hover{background:var(--dark);box-shadow:var(--dk)}#teamGo:active{box-shadow:inset 3px 4px 9px rgba(0,0,0,.6)}
+/* 첫 화면 */
+.hero-title{text-shadow:0 1px 0 #fff,3px 6px 12px rgba(84,93,120,.26)}.hw-h{text-shadow:0 1px 0 #fff,2px 4px 9px rgba(84,93,120,.2)}
+.hw-n{border-top:0;position:relative}.hw-n::before{content:'';position:absolute;left:0;right:0;top:0;height:4px;border-radius:4px;background:#dde0e8;box-shadow:var(--in-s)}
+.stage-frame{padding:0 18px}.stage-frame .machine-tag::before{box-shadow:0 0 0 4px #e3e6ed,0 0 10px 3px rgba(255,90,40,.32)}
+.stage-screws{display:flex}
+.hero-machine{box-shadow:0 0 0 1px rgba(60,66,84,.25),-3px -3px 7px 1px rgba(84,93,120,.42),3px 4px 8px 1px #fff}
+.hero-specs{padding:18px 18px 0;gap:16px}
+.hero-spec,.hero-spec:nth-child(n){border-radius:20px;background:var(--well);box-shadow:var(--in);padding:1.35rem 1rem 1.2rem}.hero-spec+.hero-spec::before{display:none}
+.hero-spec-num{color:#e0370f}.hero-spec-num .unit{color:var(--ink)}.hs-more{margin:0;padding:.7rem 0 1.5rem}.hs-more::before{display:none}
+/* 칸 제목 */
+.section-head::after{height:6px;border-radius:6px;background:#dde0e8;box-shadow:var(--in-s)}.section-head::before{height:6px;border-radius:6px;background:linear-gradient(180deg,#ff6a3d,#d9330d);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),1px 2px 5px rgba(190,60,25,.45)}
+.section-num{padding:.42rem .95rem;border-radius:999px;background:var(--well);box-shadow:var(--in-s)}
+.section-title{text-shadow:0 1px 0 #fff,2px 4px 8px rgba(84,93,120,.22)}.section-title>span{text-shadow:none}
+/* 제작사 */
+.t-lead h3{text-shadow:0 1px 0 #fff,2px 4px 9px rgba(84,93,120,.18)}
+.t-tabs{gap:8px;padding:9px;border-radius:24px}.t-tabs button,.t-tabs button:hover{border-radius:17px}.t-tabs [aria-selected=true],.t-tabs [aria-selected=true]:hover{background:var(--face);box-shadow:var(--up-s);color:var(--laser)}
+.t-view{background:radial-gradient(70% 60% at 50% 44%,#f8f9fb 0,#e2e5ec 100%);box-shadow:var(--in)}
+.t-text ul,.service-tags{gap:.6rem;overflow:visible;column-gap:.6rem;row-gap:.6rem}
+.t-text li,.tag{padding:.42rem .95rem;border-radius:999px;background:var(--well);box-shadow:var(--in-s);font-size:.95rem}.t-text li::after,.tag::after{display:none}
+.t-why{gap:22px;padding:0;background:none;box-shadow:none;border-radius:0}.t-why li{padding:1.7rem 1.6rem;border-radius:24px;background:var(--face);box-shadow:var(--up)}.t-why li+li::before{display:none}
+/* 사진 = 도자 액자 */
+.photo{border:10px solid #f3f5f8;border-radius:28px;box-shadow:var(--up)}
+.photo::after,.service-card .photo::after{content:'';display:block;position:absolute;inset:0;border-radius:18px;pointer-events:none;box-shadow:inset 2px 3px 8px rgba(20,24,36,.5),inset 0 0 0 1px rgba(20,24,36,.12)}
+.about-text p.about-highlight{padding:1.5rem 1.7rem;border-radius:22px;background:var(--well);box-shadow:var(--in);font-size:1.36rem}
+/* 서비스 */
+.service-grid{gap:2.2rem}.service-card,.service-card:last-child{padding:20px 20px 2.4rem;overflow:visible}
+.service-card .photo.c-photo{border:0;border-radius:20px;margin-bottom:1.9rem;box-shadow:-2px -2px 5px rgba(84,93,120,.4),3px 3px 6px #fff}.service-card .photo.c-photo::after{border-radius:20px}
+.service-card>*:not(.photo){margin-left:1.2rem;margin-right:1.2rem}
+.build,.service-card.build:last-child{padding:2.6rem 1.2rem}
+.service-card .photo.b-photo{border:8px solid #f3f5f8;border-radius:22px;box-shadow:var(--up-s)}.service-card .photo.b-photo::after{border-radius:14px}
+/* 공정 */
+.process-steps::before{height:8px;top:1.72rem;border-radius:8px;background:#dde0e8;box-shadow:var(--in-s)}
+.step-num{width:4rem;height:4rem;background:var(--face);color:var(--laser);box-shadow:var(--up-s),0 0 0 7px #e8ebf0}
+.pick{gap:.75rem}.pick button,.pick button:hover{background:var(--face);box-shadow:var(--up-s);font-weight:600;transition:box-shadow .18s,color .18s}.pick button:hover{color:var(--laser)}
+.pick [aria-pressed=true],.pick [aria-pressed=true]:hover{background:var(--well);box-shadow:var(--in);color:var(--laser);font-weight:700}
+#askText{background:#e6e9ef;box-shadow:var(--in)}#askText:focus{box-shadow:var(--in),0 0 0 2px var(--laser)}
+/* 갤러리 */
+.gallery-scroll{padding:20px;border-radius:28px;background:var(--well);box-shadow:var(--in)}.gallery-grid{gap:18px}
+.gallery-item{border:6px solid #f3f5f8;border-radius:18px;box-shadow:5px 6px 12px -3px rgba(84,93,120,.48),-3px -3px 8px rgba(255,255,255,.9)}
+.gal-btn,.gal-btn:hover{padding:.7rem 1.3rem;border-radius:999px;background:var(--face);box-shadow:var(--up-s);text-decoration:none;font-weight:600}.gal-btn:hover{color:var(--laser)}.gal-btn:active{background:var(--well);box-shadow:var(--in-s)}
+/* 질문 */
+.faq-list{padding:0;background:none;box-shadow:none;border-radius:0;display:grid;gap:16px}
+.faq-item{padding:0 1.7rem;border-radius:22px;background:var(--face);box-shadow:var(--up-s)}.faq-item+.faq-item{border-top:0}.faq-q{padding:1.3rem 0}
+.faq-q-icon,.faq-item.open .faq-q-icon{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--face);box-shadow:var(--up-s)}.faq-item.open .faq-q-icon{background:var(--well);box-shadow:var(--in-s)}
+/* 문의 · 지도 */
+.meta-row:not(:last-child)::after,.contact-row:not(:last-child)::after{height:3px;border-radius:3px;background:#dde0e8;box-shadow:var(--in-s)}
+.map-wrap{border:12px solid #f3f5f8;border-radius:30px;box-shadow:var(--up)}.map-wrap iframe{border-radius:18px}
+footer{box-shadow:inset 0 6px 12px -6px rgba(84,93,120,.35)}
+.mobile-bar{background:linear-gradient(180deg,#f5f6f9,#e6e9ef);box-shadow:inset 0 1.5px 0 #fff,0 -10px 22px -8px rgba(84,93,120,.4)}.mobile-bar a.call{background:var(--dark);box-shadow:var(--dk)}
+.vc-tab{background:var(--face);box-shadow:var(--up-s)}
+@media(max-width:1240px) and (min-width:901px){.nav-links{gap:.45rem}.nav-links a,.nav-links a:hover{padding:.62rem .74rem}.t-why{gap:20px}}
+@media(max-width:900px){
+  .nav-links{gap:9px 8px!important}.nav-links a,.nav-links a:hover,.nav-links a:active{border-radius:999px;padding:9px 2px;text-align:center;display:flex;align-items:center;justify-content:center}.nav-links a{background:var(--face);box-shadow:var(--up-s)}.nav-links a:active{background:var(--well);box-shadow:var(--in-s);color:var(--laser)}
+  .t-why{padding:0;gap:16px}.t-why li{padding:1.3rem 1.4rem}
+  .service-card,.service-card:last-child{padding:14px 14px 2rem}.service-card>*:not(.photo){margin-left:.7rem;margin-right:.7rem}.build,.service-card.build:last-child{padding:1.8rem .8rem}
+  .about-text p.about-highlight{font-size:1.2rem;padding:1.2rem 1.3rem}.step-num{box-shadow:var(--up-s)}}
+@media(max-width:768px){nav{padding-bottom:.8rem}
+  .hero-specs{padding:14px 14px 0;gap:12px;row-gap:12px}.hero-spec,.hero-spec:nth-child(n){padding:1.1rem .5rem 1rem}.hs-more{padding:.5rem .6rem .8rem}
+  .photo{border-width:7px;border-radius:22px}.photo::after{border-radius:15px}
+  .gallery-scroll{padding:12px}.gallery-grid{gap:12px}.gallery-item{border-width:4px}
+  .faq-list{padding:0;gap:12px}.faq-item{padding:0 1.1rem}.faq-q{padding:1.05rem 0;gap:.8rem}.map-wrap{border-width:7px}
+  .t-tabs{padding:7px;gap:6px}}
 /* 사진 관리 창 = 밝은 뉴모피즘 */
 .gm-overlay{background:rgba(35,38,46,.45);backdrop-filter:none}
 .gm-box{background:#f6f7f9;border:0;border-radius:22px;box-shadow:0 30px 80px rgba(30,34,45,.35);padding:2rem 1.8rem}
@@ -2531,7 +2613,10 @@ section{padding-top:7.5rem;padding-bottom:3rem}
 .gm-drop{border:2px dashed #c3c8d4;border-radius:16px}.gm-drop-txt,.gm-manage-label{font:500 1.02rem/1.6 var(--sans);color:#23262e}.gm-drop-txt small,.gm-manage-label small{font-size:.92rem;color:#5b6272}
 .gm-thumb{border:0;border-radius:10px}.gm-thumb .gm-del{opacity:1;inset:4px 4px auto auto;margin:0;width:30px;height:30px}.gm-order-num{background:rgba(20,22,27,.75);color:#fff;font:600 .8rem var(--sans);border-radius:6px}
 .gm-msg{font:500 1rem/1.5 var(--sans)}
-.t-ph:not(.has){display:none!important}
+html:not(.leo-admin) .t-ph:not(.has){display:none!important}
+.tray button:disabled,.ad-go:disabled{opacity:.5}
+#adBar span{min-width:0}
+@media(max-width:768px){.ad-bar{flex-wrap:wrap}#adBar span{display:block;order:9;flex-basis:100%;font-size:.88rem}}
 </style>
 </head>
 <body>
@@ -3902,7 +3987,6 @@ const XS=[],RX=[];for(let i=-300;i<=1300;i++)RX.push(at(i*.004).x);for(let i=0;i
       gmPw.value = ''; gmAuthMsg.textContent = ''; gmMsg.textContent = '';
       gmOrderSave.disabled = false; gmOrderSave.classList.remove('show');
       document.documentElement.classList.remove('laser-on');
-      setTimeout(() => gmPw.focus(), 100);
     }
     function closeModal() {
       gmOverlay.classList.remove('open');
@@ -3910,16 +3994,6 @@ const XS=[],RX=[];for(let i=-300;i<=1300;i++)RX.push(at(i*.004).x);for(let i=0;i
       if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) document.documentElement.classList.add('laser-on');
     }
     function unlock() {
-      const typed = gmPw.value; if (!typed) return;
-      if (!fromServer) { gmAuthMsg.textContent = '사진 서버에 연결되지 않았습니다. 잠시 뒤 새로고침해 주세요'; return; }
-      gmAuthMsg.textContent = '확인 중...'; gmPwBtn.disabled = true;
-      // 지금 순서를 그대로 다시 저장해 보면서 서버가 비밀번호를 확인함 (페이지에는 비밀번호가 없음)
-      const order = [...grid.querySelectorAll('.gallery-item[data-pid]')].map(c => c.dataset.pid);
-      fetch('/.netlify/functions/order-photos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ order: order, pw: typed }) })
-      .then(r => r.json()).then(res => {
-        gmPwBtn.disabled = false;
-        if (!res || !res.ok) { gmAuthMsg.textContent = '비밀번호가 맞지 않습니다'; gmPw.value = ''; gmPw.focus(); return; }
-        PW = typed; gmAuthMsg.textContent = '';
         gmAuth.classList.add('gm-hide');
         gmPanel.classList.remove('gm-hide');
         // 현재 갤러리의 업로드 사진들을 팝업 썸네일로 채움
@@ -3927,14 +4001,12 @@ const XS=[],RX=[];for(let i=-300;i<=1300;i++)RX.push(at(i*.004).x);for(let i=0;i
         const uploaded = grid.querySelectorAll('.gallery-item[data-pid]');
         uploaded.forEach(c => { addThumb({ pid: c.dataset.pid, url: c.querySelector('img').src }); });
         document.getElementById('gmManageLabel').style.display = uploaded.length ? '' : 'none';
-      }).catch(() => { gmPwBtn.disabled = false; gmAuthMsg.textContent = '연결 오류입니다. 다시 눌러 주세요'; });
+
     }
 
-    adminBtn.addEventListener('click', openModal);
+    window.leoGal = (pw) => { if (!fromServer) { alert('갤러리 서버에 연결되지 않았습니다. 새로고침한 뒤 다시 해 주세요.'); return; } PW = pw; openModal(); unlock(); };
     gmClose.addEventListener('click', closeModal);
     gmOverlay.addEventListener('click', (e) => { if (e.target === gmOverlay) closeModal(); });
-    gmPwBtn.addEventListener('click', unlock);
-    gmPw.addEventListener('keydown', (e) => { if (e.key === 'Enter') unlock(); });
 
     // 드래그&드롭 + 클릭 선택
     gmDrop.addEventListener('click', () => gmFile.click());
@@ -3987,7 +4059,16 @@ const XS=[],RX=[];for(let i=-300;i<=1300;i++)RX.push(at(i*.004).x);for(let i=0;i
 
 
 
-<script>history.scrollRestoration="manual"</script><script>
+<script>history.scrollRestoration="manual"</script><!-- 관리자 -->
+<div class="ad-back" id="adBack"><form class="ad-box" id="adBox" role="dialog" aria-modal="true" aria-label="관리자 로그인">
+  <button type="button" class="ad-x" aria-label="닫기">×</button>
+  <h3>관리자 로그인</h3>
+  <input type="password" id="adPw" placeholder="비밀번호" aria-label="비밀번호" autocomplete="off">
+  <p id="adMsg" aria-live="polite"></p>
+  <button class="ad-go">로그인</button>
+</form></div>
+<div class="ad-bar" id="adBar"><b>관리자</b><span>사진의 ‘사진 바꾸기’를 눌러 주세요</span><button id="adGal">갤러리 관리</button><button id="adOut">로그아웃</button></div>
+<script>
 /* 제작사 칸 : 고른 세트가 포슬린 조각으로 조립됨 (SVG, 그림 파일 없음) */
 (function(){
   var W='#ffffff',O='#f4582c',G='#4a505e',Y='#ffd21f',C=Math.cos(Math.PI/6),K=30,q=function(s){return document.querySelector(s)};
@@ -4082,6 +4163,45 @@ const XS=[],RX=[];for(let i=-300;i<=1300;i++)RX.push(at(i*.004).x);for(let i=0;i
   btn.addEventListener('click',function(){var a=document.createElement('textarea');a.value=text();a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();a.setSelectionRange(0,a.value.length);var k=false;try{k=document.execCommand('copy')}catch(e){}a.remove();btn.focus({preventScroll:true});
     say.textContent=k?'글이 복사됐습니다. 대화창에 붙여 넣기만 하세요.':'위 글을 대화창에 그대로 적어 주세요.'});
   q('#teamGo').addEventListener('click',function(){var n=S[now].n,b=[].filter.call(A.querySelectorAll('[data-k=use] button'),function(x){return x.textContent===n})[0];if(b&&b.getAttribute('aria-pressed')!=='true')b.click()});
+})();
+</script><script>
+/* 관리자 로그인 → 예시 사진 11곳 바꾸기 + 갤러리 관리. 비밀번호 확인 · 저장은 서버(site-photos), 비밀번호는 이 파일에 없음 */
+(function(){
+  var API='/.netlify/functions/site-photos',M={},old=null,cur=null,busy=false,PW='',D=document,H=D.documentElement.classList,q=function(s){return D.querySelector(s)},copy=function(o){return o?JSON.parse(JSON.stringify(o)):null};
+  var S=[].slice.call(D.querySelectorAll('[data-pick]')),cut=function(u,t){return u.replace('/upload/','/upload/'+t+',q_auto,f_auto/')};
+  function post(o){o.pw=PW;return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}).then(function(r){return r.json()})}
+  function show(e){var m=M[e.dataset.pick],g=e.querySelector('img');if(e.src0==null){e.src0=g.getAttribute('src')||'';g.addEventListener('error',function(){if(g.getAttribute('src')!==e.src0&&e.src0)g.src=e.src0;else{g.hidden=true;e.classList.remove('has')}})}
+    var u=m&&m.u?cut(m.u,'c_limit,w_1600'):e.src0;if(u){if(g.getAttribute('src')!==u)g.src=u}else g.removeAttribute('src');g.hidden=!u;e.classList.toggle('has',!!u);g.style.objectPosition=m&&m.p?m.p[0]+'% '+m.p[1]+'%':''}
+  // ── 사진 고르는 판
+  var t=D.createElement('div');t.className='tray';t.innerHTML='<header><b></b><label>내 컴퓨터 사진 올리기<input type="file" accept="image/*"></label><button class="un">원래 사진으로</button><button class="no">취소</button><button class="ok">저장</button></header><div class="l"></div><p aria-live="polite"></p>';D.body.appendChild(t);
+  var L=t.querySelector('.l'),msg=t.querySelector('p'),ok=t.querySelector('.ok'),TIP='사진을 고른 뒤, 위쪽 사진을 끌면 보이는 부분이 바뀝니다. 다 되면 저장을 누르세요.';
+  function lock(b,s){busy=b;ok.disabled=b;if(s!=null)msg.textContent=s}
+  function add(u){var b=D.createElement('button');b.dataset.u=u;b.innerHTML='<img alt="">';b.firstChild.src=cut(u,'c_fill,w_260,h_195');b.onclick=function(){if(busy)return;M[cur.dataset.pick]={u:u};show(cur);mark()};L.appendChild(b);return b}
+  function fill(){L.innerHTML='';var U=[];D.querySelectorAll('.gallery-item').forEach(function(e){if(e.dataset.full)U.push(e.dataset.full)});Object.keys(M).forEach(function(k){if(M[k].u&&U.indexOf(M[k].u)<0)U.unshift(M[k].u)});U.forEach(add)}
+  function mark(){var m=M[cur.dataset.pick],u=m&&m.u||(cur.src0||'').replace(/\/upload\/c_[^/]*\//,'/upload/');[].forEach.call(L.children,function(b){b.classList.toggle('on',b.dataset.u===u)})}
+  function open_(e){if(busy)return;if(cur)close_();H.add('leo-tray');cur=e;old=copy(M[e.dataset.pick]);e.classList.add('now');fill();t.querySelector('b').textContent='‘'+e.dataset.pick+'’ 자리에 넣을 사진을 고르세요';msg.textContent=TIP;mark();t.classList.add('on');scrollTo({top:scrollY+e.getBoundingClientRect().top-110,behavior:'smooth'})}
+  function close_(saved){if(!cur)return;if(!saved){if(old)M[cur.dataset.pick]=old;else delete M[cur.dataset.pick];show(cur)}cur.classList.remove('now');cur=null;t.classList.remove('on');H.remove('leo-tray')}
+  t.querySelector('.no').onclick=function(){if(!busy)close_()};t.querySelector('.un').onclick=function(){if(busy)return;delete M[cur.dataset.pick];show(cur);mark()};
+  ok.onclick=function(){if(busy||!cur)return;lock(true,'저장하는 중입니다...');post({action:'save',name:cur.dataset.pick,pick:M[cur.dataset.pick]||null}).then(function(r){lock(false);if(r&&r.ok){close_(true);note('저장했습니다. 손님에게도 바뀐 사진이 보입니다')}else msg.textContent='저장하지 못했습니다. '+((r&&r.error)||'')}).catch(function(){lock(false,'연결 오류로 저장하지 못했습니다. 다시 눌러 주세요.')})};
+  t.querySelector('input').onchange=function(){var f=this.files[0];this.value='';if(!f||busy)return;var g=new Image(),u0=URL.createObjectURL(f);lock(true,'사진을 올리는 중입니다...');
+    g.onerror=function(){URL.revokeObjectURL(u0);lock(false,'이 파일은 사진으로 열 수 없습니다. JPG 나 PNG 사진을 골라 주세요.')};
+    g.onload=function(){var k=Math.min(1,2000/Math.max(g.width,g.height)),c=D.createElement('canvas'),x=c.getContext('2d');c.width=g.width*k;c.height=g.height*k;x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(g,0,0,c.width,c.height);URL.revokeObjectURL(u0);
+      post({action:'upload',data:c.toDataURL('image/jpeg',.86)}).then(function(r){if(r&&r.ok){lock(false,TIP);M[cur.dataset.pick]={u:r.url};L.insertBefore(add(r.url),L.firstChild);L.scrollLeft=0;show(cur);mark()}else lock(false,'올리지 못했습니다. '+((r&&r.error)||''))}).catch(function(){lock(false,'연결 오류로 올리지 못했습니다. 다시 해 주세요.')})};g.src=u0};
+  S.forEach(function(e){show(e);var b=D.createElement('button');b.className='pk';b.textContent=e.classList.contains('t-ph')?'실제 사진 넣기':'사진 바꾸기';b.onclick=function(v){v.stopPropagation();open_(e)};e.appendChild(b);
+    var d=null;e.addEventListener('pointerdown',function(v){if(cur!==e||busy||v.target===b)return;var m=M[e.dataset.pick]||{};d=[v.clientX,v.clientY].concat(m.p||[50,50]);e.setPointerCapture(v.pointerId);v.preventDefault()});
+    e.addEventListener('pointermove',function(v){if(!d)return;var c=function(x){return Math.round(Math.max(0,Math.min(100,x)))},m=M[e.dataset.pick]||(M[e.dataset.pick]={});m.p=[c(d[2]-(v.clientX-d[0])/e.offsetWidth*140),c(d[3]-(v.clientY-d[1])/e.offsetHeight*140)];show(e)});
+    ['pointerup','pointercancel'].forEach(function(n){e.addEventListener(n,function(){d=null})})});
+  // 저장된 사진 불러오기 (모든 손님)
+  fetch(API+'?t='+Date.now()).then(function(r){return r.json()}).then(function(r){if(r&&r.ok&&r.picks){M=r.picks;S.forEach(show)}}).catch(function(){});
+  // ── 로그인
+  var bk=q('#adBack'),bx=q('#adBox'),pw=q('#adPw'),am=q('#adMsg'),go=q('.ad-go'),nt=q('#adBar span'),n0=nt.textContent,nT,last=null;
+  function note(s){nt.textContent=s;clearTimeout(nT);nT=setTimeout(function(){nt.textContent=n0},5000)}
+  function set(o){H.toggle('leo-admin',o);q('#galAdminBtn').textContent=o?'로그아웃':'사진 관리';if(!o){close_();PW=''}}
+  function login(){if(H.contains('leo-admin')){if(!busy)set(false);return}last=D.activeElement;pw.value='';am.textContent='';am.className='';bk.classList.add('on');pw.focus()}
+  function shut(){bk.classList.remove('on');if(last)last.focus({preventScroll:true})}
+  bx.onsubmit=function(v){v.preventDefault();if(!pw.value||go.disabled)return;PW=pw.value;go.disabled=true;am.className='';am.textContent='확인하는 중입니다...';post({action:'check'}).then(function(r){go.disabled=false;if(r&&r.ok){shut();set(true)}else{PW='';am.textContent=(r&&r.error)||'비밀번호가 맞지 않습니다';am.className='no';pw.value='';pw.focus()}}).catch(function(){PW='';go.disabled=false;am.textContent='연결 오류입니다. 다시 눌러 주세요';am.className='no'})};
+  q('.ad-x').onclick=shut;bk.onmousedown=function(v){if(v.target===bk)shut()};D.addEventListener('keydown',function(v){if(v.key==='Escape'){if(bk.classList.contains('on'))shut();else if(cur&&!busy)close_()}});
+  q('#adOut').onclick=function(){set(false)};q('#adGal').onclick=function(){window.leoGal(PW)};q('#galAdminBtn').addEventListener('click',login);
 })();
 </script></body>
 </html>
