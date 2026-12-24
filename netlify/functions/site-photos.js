@@ -2,11 +2,12 @@
 // GET  → 관리자가 고른 사진 목록 (누구나 봄)
 // POST → { pw, action:'check' }                비밀번호 확인
 //        { pw, action:'upload', data }         내 컴퓨터 사진 올리기 (data = data:image/jpeg;base64,...)
-//        { pw, action:'save', name, pick }     한 자리 저장 (pick = null 이면 원래 사진으로)
+//        { pw, action:'save', set:{자리:pick} }  저장 (pick = null 이면 원래대로, pick = {u 사진, p 위치, z 크기, a 회전, r 비율, c 배경 지움})
 // 고른 목록은 Cloudinary 에 leo_site_picks.json 파일 하나로 저장. 비밀키는 Netlify 환경변수에만 있음.
 const crypto = require('crypto');
 const FILE = 'leo_site_picks.json';
-const NAMES = ['무대 사진', '전시 사진', '드라마 · 영화 사진', 'CF 사진', '방송 사진', '소개', '서비스 1', '서비스 2', '제작 1', '제작 2', '제작 3'];
+const NAMES = ['무대 사진', '전시 사진', '드라마 · 영화 사진', 'CF 사진', '방송 사진', '소개', '서비스 1', '서비스 2', '제작 1', '제작 2', '제작 3', '완성', '대표 1', '대표 2', '대표 3', '대표 4'];
+const CUTS = '갤러리 배경';
 
 const out = (code, body) => ({
   statusCode: code,
@@ -67,17 +68,39 @@ exports.handler = async (event) => {
     }
 
     if (d.action === 'save') {
-      if (NAMES.indexOf(d.name) < 0) return out(400, { ok: false, error: '없는 자리입니다' });
+      const set = d.set && typeof d.set === 'object' ? d.set : { [d.name]: d.pick === undefined ? {} : d.pick };
+      const keys = Object.keys(set);
+      if (!keys.length || keys.some(n => n !== CUTS && NAMES.indexOf(n) < 0)) return out(400, { ok: false, error: '없는 자리입니다' });
+      const okUrl = u => typeof u === 'string' && u.length <= 300 && u.indexOf(`https://res.cloudinary.com/${CLOUD}/image/upload/`) === 0;
+      const num = (x, a, b) => Math.round(Math.max(a, Math.min(b, Number(x) || a)) * 1000) / 1000;
+      const place = (k, to) => {
+        if (Array.isArray(k.p) && k.p.length === 2) to.p = k.p.map(x => num(x, 0, 100));
+        if (k.z != null) to.z = num(k.z, 0.1, 4);
+        if (Number(k.a)) to.a = Math.round(Math.max(-180, Math.min(180, Number(k.a))));
+        return to;
+      };
       const picks = await load(CLOUD);
-      if (d.pick === null) delete picks[d.name];
-      else {
-        const k = d.pick || {}, one = {};
+      for (const n of keys) {
+        if (set[n] === null) { delete picks[n]; continue; }
+        const k = set[n] || {}, one = {};
+        if (n === CUTS) {   // l = 갤러리에서 배경을 지울 사진, m = 사진마다 지운 그림 (보낸 것만 더함)
+          const was = picks[n] || {}, l = k.l == null ? was.l || [] : k.l, m = k.m || {}, g = k.g || {};
+          if (!Array.isArray(l) || l.length > 500 || !l.every(okUrl) || !Object.keys(m).every(u => okUrl(u) && m[u] && okUrl(m[u].r)) || !Object.keys(g).every(okUrl)) return out(400, { ok: false, error: '사진 주소가 맞지 않습니다' });
+          const all = Object.assign({}, was.m);
+          Object.keys(m).forEach(u => { all[u] = { r: m[u].r, x: num(m[u].x, 0, 4000), y: num(m[u].y, 0, 4000) }; });
+          const fit = Object.assign({}, was.g);   // g = 사진마다 크기 z · 위치 p · 회전 a (null = 처음대로)
+          Object.keys(g).forEach(u => { if (g[u] === null) { delete fit[u]; return; } fit[u] = place(g[u], {}); });
+          if (Object.keys(all).length > 500 || Object.keys(fit).length > 500) return out(400, { ok: false, error: '배경 지운 사진이 너무 많습니다' });
+          picks[n] = { l: l, m: all, g: fit }; continue;
+        }
         if (k.u != null) {
-          if (typeof k.u !== 'string' || k.u.length > 300 || k.u.indexOf(`https://res.cloudinary.com/${CLOUD}/image/upload/`) !== 0) return out(400, { ok: false, error: '사진 주소가 맞지 않습니다' });
+          if (!okUrl(k.u)) return out(400, { ok: false, error: '사진 주소가 맞지 않습니다' });
           one.u = k.u;
         }
-        if (Array.isArray(k.p) && k.p.length === 2) one.p = k.p.map(x => Math.round(Math.max(0, Math.min(100, Number(x) || 0))));
-        picks[d.name] = one;
+        place(k, one);
+        if (k.r != null) one.r = num(k.r, 0.5, 3);
+        if (k.c != null) one.c = k.c ? 1 : 0;
+        picks[n] = one;
       }
       await put(CLOUD, KEY, SECRET, 'raw', 'data:application/json;base64,' + Buffer.from(JSON.stringify(picks), 'utf8').toString('base64'), { invalidate: 'true', overwrite: 'true', public_id: FILE });
       return out(200, { ok: true, picks: picks });
