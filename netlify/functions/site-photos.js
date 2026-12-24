@@ -76,18 +76,18 @@ exports.handler = async (event) => {
       const place = (k, to) => {
         if (Array.isArray(k.p) && k.p.length === 2) to.p = k.p.map(x => num(x, 0, 100));
         if (k.z != null) to.z = num(k.z, 0.1, 4);
-        if (Number(k.a)) to.a = Math.round(Math.max(-180, Math.min(180, Number(k.a))));
+        if (Number(k.a)) to.a = Math.round(Math.max(-180, Math.min(180, Number(k.a))) * 2) / 2;   // 0.5도씩
         return to;
       };
       const picks = await load(CLOUD);
       for (const n of keys) {
         if (set[n] === null) { delete picks[n]; continue; }
         const k = set[n] || {}, one = {};
-        if (n === CUTS) {   // l = 갤러리에서 배경을 지울 사진, m = 사진마다 지운 그림 (보낸 것만 더함)
+        if (n === CUTS) {   // l = 갤러리에서 배경을 지울 사진, m = 사진마다 지운 그림 (보낸 것만 더함, null = 뺌)
           const was = picks[n] || {}, l = k.l == null ? was.l || [] : k.l, m = k.m || {}, g = k.g || {};
-          if (!Array.isArray(l) || l.length > 500 || !l.every(okUrl) || !Object.keys(m).every(u => okUrl(u) && m[u] && okUrl(m[u].r)) || !Object.keys(g).every(okUrl)) return out(400, { ok: false, error: '사진 주소가 맞지 않습니다' });
+          if (!Array.isArray(l) || l.length > 500 || !l.every(okUrl) || !Object.keys(m).every(u => okUrl(u) && (m[u] === null || m[u] && okUrl(m[u].r))) || !Object.keys(g).every(okUrl)) return out(400, { ok: false, error: '사진 주소가 맞지 않습니다' });
           const all = Object.assign({}, was.m);
-          Object.keys(m).forEach(u => { all[u] = { r: m[u].r, x: num(m[u].x, 0, 4000), y: num(m[u].y, 0, 4000) }; });
+          Object.keys(m).forEach(u => { if (m[u] === null) { delete all[u]; return; } all[u] = { r: m[u].r, x: num(m[u].x, 0, 4000), y: num(m[u].y, 0, 4000) }; });
           const fit = Object.assign({}, was.g);   // g = 사진마다 크기 z · 위치 p · 회전 a (null = 처음대로)
           Object.keys(g).forEach(u => { if (g[u] === null) { delete fit[u]; return; } fit[u] = place(g[u], {}); });
           if (Object.keys(all).length > 500 || Object.keys(fit).length > 500) return out(400, { ok: false, error: '배경 지운 사진이 너무 많습니다' });
