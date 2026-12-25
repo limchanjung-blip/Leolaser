@@ -2699,14 +2699,7 @@ html.leo-admin .fold.own .fd-o{clip-path:none}html.leo-admin .fold.own :is(.fd-l
 @media(prefers-reduced-motion:reduce){.lz{display:none}.wk-s{transition:none}}
 /* 사진 관리 창 = 밝은 뉴모피즘 */
 .gm-overlay{background:rgba(35,38,46,.45);backdrop-filter:none}
-.gm-box{background:#f6f7f9;border:0;border-radius:22px;box-shadow:0 30px 80px rgba(30,34,45,.35);padding:2rem 1.8rem}
-.gm-title{font:700 1.5rem/1.3 var(--sans);letter-spacing:-.03em;color:#23262e}.gm-sub{display:none}.gm-title{margin-bottom:1.2rem}
-.gm-close{font-size:1.8rem;width:44px;height:44px;color:#5b6272}
-.gm-input{border:0;border-radius:12px;background:#e9ebf0;box-shadow:inset 0 2px 5px rgba(60,68,90,.16);color:#23262e;font:500 1.1rem var(--sans);min-width:0;min-height:50px}
 .gal-btn.primary,.gm-order-save{border:0;border-radius:12px;background:#262a33;color:#fff;font:600 1.02rem var(--sans);letter-spacing:-.02em;min-height:50px;padding:0 1.5rem;cursor:pointer}.gm-order-save:hover,.gal-btn.primary:hover{background:#3a404d;color:#fff}
-.gm-drop{border:2px dashed #c3c8d4;border-radius:16px}.gm-drop-txt,.gm-manage-label{font:500 1.02rem/1.6 var(--sans);color:#23262e}.gm-drop-txt small,.gm-manage-label small{font-size:.92rem;color:#5b6272}
-.gm-thumb{border:0;border-radius:10px;background:#e6e9ef}.gm-thumb img[src$='.webp']{object-fit:contain;padding:5px}.gm-thumb .gm-del{opacity:1;inset:4px 4px auto auto;margin:0;width:30px;height:30px}.gm-order-num{background:rgba(20,22,27,.75);color:#fff;font:600 .8rem var(--sans);border-radius:6px}
-.gm-msg{font:500 1rem/1.5 var(--sans)}
 html:not(.leo-admin) .t-ph:not(.has){display:none!important}
 .tray button:disabled,.ad-go:disabled{opacity:.5}
 #adBar span{min-width:0}
@@ -2748,11 +2741,84 @@ html:not(.leo-admin) .t-ph:not(.has){display:none!important}
 .leo-g{position:fixed;right:12px;top:calc(50% + 90px);z-index:200;padding:11px 16px;border-radius:16px;background:var(--face);box-shadow:var(--up-s);font:600 .88rem/1.3 var(--sans);letter-spacing:-.03em;white-space:nowrap;color:#2b2f3a;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-8px);transition:opacity .3s,transform .4s cubic-bezier(.2,1.4,.4,1),visibility .4s}.leo-g::before{content:"";position:absolute;right:24px;top:-6px;width:14px;height:14px;border-radius:4px 0 0 0;background:#fbfcfd;transform:rotate(45deg)}.leo-g.on{opacity:1;visibility:visible;transform:none;transition-delay:.5s}.vc-widget.open~.leo-g{opacity:0}.leo-x.p{animation:lxP 1.5s ease-in-out .8s 4}@keyframes lxP{50%{box-shadow:var(--up-s),0 0 0 7px rgba(224,55,15,.16)}}
 .leo-x .xs{animation:lxS 1.6s ease-in-out infinite}@keyframes lxS{50%{opacity:.25}}html:is(.leo-boot,.leo-wait,.leo-admin) :is(.leo-x,.leo-g){display:none}
 .leo-f{position:absolute;left:-520px;top:-520px;width:1040px;height:1040px;border-radius:50%;opacity:0;pointer-events:none;background:radial-gradient(circle,rgba(255,244,205,.95) 0,rgba(255,196,90,.55) 22%,rgba(255,140,50,.18) 45%,transparent 68%)}.leo-f.on{animation:lfF .55s ease-out}@keyframes lfF{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
-@media(prefers-reduced-motion:reduce){.leo-d.on .s{animation:none}}@media(max-width:900px){.leo-g{top:calc(50% + 80px)}.hw-h{font-size:clamp(1.75rem,9vw,3.4rem)}.leo-x{top:calc(50% + 27px);height:40px;padding:0 10px 0 10px;border-radius:20px 0 0 20px}.leo-x svg{width:20px;height:20px}.leo-f{left:-300px;top:-300px;width:600px;height:600px}}
-@media(max-width:900px){.leo-b{max-width:min(238px,calc(100vw - 40px))}.leo-b p{font-size:1.1rem;padding:22px 27px 20px}.lb-e{border-image-width:46px}.leo-b a{font-size:1.02rem;padding:13px 21px 14px;margin:-7px auto 0;margin-bottom:16px}.lb-a,.lb-b{width:46px;height:48px;top:-27px}.lb-a{left:9px}.lb-b{right:9px}.lb-t{width:64px;height:39px;margin-left:-32px;top:-30px}.lb-c{width:49px;height:30px}.r .lb-c{left:-27px;top:calc(var(--ty,62%) - 11px)}.l .lb-c{right:-27px;top:calc(var(--ty,62%) - 11px)}.u .lb-c{left:calc(var(--tx,50%) - 24px);bottom:-18px}.d .lb-c{left:calc(var(--tx,50%) - 24px);top:-18px}}
+@media(prefers-reduced-motion:reduce){.leo-d.on .s{animation:none}}@media(max-width:900px){.hw-h{font-size:clamp(1.75rem,9vw,3.4rem)}.about-grid{grid-template-columns:1fr}}@media(max-width:900px),(max-height:500px){.leo-g{top:calc(50% + 80px)}.leo-x{top:calc(50% + 27px);height:40px;padding:0 10px 0 10px;border-radius:20px 0 0 20px}.leo-x svg{width:20px;height:20px}.leo-f{left:-300px;top:-300px;width:600px;height:600px}}
+@media(max-width:900px),(max-height:500px){.leo-b{max-width:min(238px,calc(100vw - 40px))}.leo-b p{font-size:1.1rem;padding:22px 27px 20px}.lb-e{border-image-width:46px}.leo-b a{font-size:1.02rem;padding:13px 21px 14px;margin:-7px auto 0;margin-bottom:16px}.lb-a,.lb-b{width:46px;height:48px;top:-27px}.lb-a{left:9px}.lb-b{right:9px}.lb-t{width:64px;height:39px;margin-left:-32px;top:-30px}.lb-c{width:49px;height:30px}.r .lb-c{left:-27px;top:calc(var(--ty,62%) - 11px)}.l .lb-c{right:-27px;top:calc(var(--ty,62%) - 11px)}.u .lb-c{left:calc(var(--tx,50%) - 24px);bottom:-18px}.d .lb-c{left:calc(var(--tx,50%) - 24px);top:-18px}}
 @media(prefers-reduced-motion:reduce){.leo-b *,.lm-z b{animation:none!important}.leo-b p i{opacity:1}}
+/* ── 5 · 6 · 7번 한 벌 : 큰 판 .pn · 두 칸 .pn-2 · 오목한 칸 --well · 동그란 표 46px · 카톡 단추 64px ── */
+.mb{border-radius:28px}.mb-s{border-radius:18px}.map-wrap{border-radius:28px}
+.pn{border-radius:28px;background:var(--face);box-shadow:var(--up);--p:2.8rem;--g:3.4rem;padding:var(--p)}
+.pn-2{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:var(--g);align-items:stretch}.pn-l,.pn-r{display:flex;flex-direction:column}.pn-r{gap:1.15rem}
+.pn h3,.ask.pn-2 h3{margin:0;font:700 clamp(1.75rem,2.6vw,2.25rem)/1.32 var(--sans);letter-spacing:-.05em;color:var(--ink)}.pn h3 span{color:var(--laser)}
+.pn a.kk.kk-b{display:flex;justify-content:center;width:100%;min-height:64px;margin:0}
+.pn i,.pn dt{display:block;font:600 .95rem/1.3 var(--sans);letter-spacing:-.02em;color:var(--ink-dim)}
+/* 동그란 표 : 단계 번호 · 질문 번호 · 정보 그림 */
+.pn .step-num,.pn .faq-q-mark,.ct dl svg{flex:none;box-sizing:border-box;width:46px;height:46px;margin:0;border:0;border-radius:50%;background:var(--face);box-shadow:var(--up-s)}
+.pn .step-num,.pn .faq-q-mark{display:grid;place-items:center;font:400 1.35rem/1 'Bebas Neue',var(--sans);letter-spacing:.03em;color:var(--laser);padding-top:.1em}
+.ct dl svg{padding:12px;fill:none;stroke:var(--laser);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* 5 */
+.pn .process-steps{gap:0;margin:0;padding:0 0 2.5rem;box-shadow:0 1px 0 rgba(96,104,128,.17),0 2px 0 #fff}.pn .process-steps::before{display:none}
+.pn .step{text-align:left;padding:0 2rem 0 0;position:relative}.pn .step:last-child{padding-right:0}.pn .step:not(:last-child)::after{content:'';position:absolute;left:62px;right:16px;top:20px;height:6px;border-radius:6px;background:#dde0e8;box-shadow:var(--in-s)}
+.pn .step-title{margin:1.35rem 0 .3rem;font:600 .95rem/1.3 var(--sans);letter-spacing:.02em;color:var(--ink-dim)}.pn .step-ko{margin:0 0 .6rem;font:700 1.26rem/1.35 var(--sans);letter-spacing:-.04em;color:var(--ink)}.pn .step-desc{max-width:none;margin:0;font-size:1rem;line-height:1.7;word-break:keep-all}
+.ask.pn-2{margin:0;padding:2.6rem 0 0;border-radius:0;background:none;box-shadow:none}.pn .a-row{margin-top:1.5rem}.pn .a-row b,.pn .ask-l{margin:0 0 .75rem;font:600 1rem/1.4 var(--sans);letter-spacing:-.02em;color:var(--ink)}
+.pn .pick{display:grid;grid-template-columns:repeat(12,1fr);gap:.7rem}.pn .pick button{grid-column:span 4;min-height:50px;padding:0 .3rem;white-space:nowrap}.pn .pick button:nth-child(n+3):nth-last-child(n+5),.pn .pick button:nth-last-child(-n+2):nth-child(n+6){order:2}.pn .pick button:nth-child(-n+2):nth-last-child(n+6),.pn .pick button:nth-child(4),.pn .pick button:nth-child(5){grid-column:span 3}
+.pn .ask-r{justify-content:flex-start;padding:0}.pn #askText{flex:1 0 auto;margin:0 0 1.15rem;border-radius:24px;padding:1.4rem 1.6rem;background:var(--well)}.pn #askSay:empty{display:none}.pn .ask-n{margin:1rem 0 0}
+/* 6 */
+.pn .faq-item{padding:0;margin:0;border:0;border-radius:18px;background:none;box-shadow:none}.pn .faq-q>span:first-child{display:flex;align-items:center;gap:1.1rem}.pn .faq-q{font-weight:600;font-size:1.1rem;line-height:1.45;letter-spacing:-.03em;word-break:keep-all}
+@media(min-width:901px){.pn.faq-list{position:relative;--x:calc(var(--p) + (100% - 2*var(--p) - var(--g))*.5192 + var(--g));max-width:1240px;margin:0 auto;display:grid;gap:8px;padding:var(--p) 0}.pn .faq-item{margin:0 0 0 calc(var(--p) - .6rem);width:calc((100% - 2*var(--p) - var(--g))*.5192 + .6rem)}
+.pn .faq-q{padding:.55rem 1.1rem .55rem .6rem;transition:color .2s}.pn .faq-q-icon,.pn .faq-item.open .faq-q-icon{display:none}.pn .faq-item.open{background:var(--well);box-shadow:var(--in)}.pn .faq-item.open .faq-q{color:var(--laser);cursor:default}
+.faq-w,.pn .faq-a{position:absolute;left:var(--x);right:var(--p);top:var(--p);bottom:calc(var(--p) + 64px + 1.15rem)}.faq-w{border-radius:24px;background:var(--well);box-shadow:var(--in)}.faq-list>a.kk.kk-b{position:absolute;left:var(--x);right:var(--p);bottom:var(--p);width:auto}
+.pn .faq-a,.pn .faq-item.open .faq-a{max-height:none;overflow:visible;z-index:1;padding:2.6rem 2.8rem;transition:none;visibility:hidden}.pn .faq-item.open .faq-a{visibility:visible}
+.pn .faq-a-inner{padding:0;font-size:1.14rem;line-height:1.85;word-break:keep-all}.pn .faq-a-inner::before{content:attr(data-q);display:block;margin-bottom:1.5rem;padding-bottom:1.5rem;font:700 1.55rem/1.4 var(--sans);letter-spacing:-.045em;color:var(--ink);box-shadow:0 1px 0 rgba(96,104,128,.22),0 2px 0 rgba(255,255,255,.9)}
+.pn .faq-item.open .faq-a-inner{animation:faqA .38s cubic-bezier(.2,.8,.3,1)}@keyframes faqA{0%{opacity:0;transform:translateY(10px)}}}
+/* 7 */
+.pn .contact-text{margin:1.2rem 0 2.2rem;font-size:1.06rem;line-height:1.85}.ct dl{display:grid;grid-template-columns:auto 1fr;gap:1.5rem 2.6rem;margin:auto 0 0;padding-top:2rem;box-shadow:0 -2px 0 rgba(96,104,128,.17),inset 0 1px 0 #fff}.ct dl div{display:grid;grid-template-columns:auto 1fr;column-gap:1rem;align-content:start}.ct dl svg{grid-row:1/3}
+.ct dd{margin:.12rem 0 0;font:700 1.12rem/1.42 var(--sans);letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
+.ct-tel,.ct-n{flex:1;display:flex;align-items:center;justify-content:space-between;gap:1rem;border-radius:24px;background:var(--well);box-shadow:var(--in);padding:1.3rem 1.5rem 1.3rem 1.9rem;color:var(--ink);text-decoration:none}
+.ct-tel b,.ct-n b{display:block;margin-top:.28rem;font:400 2.3rem/1 'Bebas Neue',var(--sans);letter-spacing:.045em;white-space:nowrap}.ct-tel b{font-size:3.2rem}
+.ct-tel svg{width:66px;height:66px;padding:20px;flex:none;border-radius:50%;background:linear-gradient(145deg,#f8693f,#e8420f 55%,#d2300a);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -2px 3px rgba(120,25,0,.3),4px 6px 13px -3px rgba(160,50,20,.6),-3px -3px 8px #fff;fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round;transition:transform .25s}.ct-tel:hover svg{transform:scale(1.06)}.ct-tel:active svg{transform:scale(.95)}
+.ct-n em{display:flex;align-items:center;gap:.6rem;padding:.5rem 1.15rem .5rem .55rem;border-radius:99px;background:var(--face);box-shadow:var(--up-s);font:700 1rem/1 var(--sans);letter-spacing:-.03em;white-space:nowrap}.ct-n em svg{width:32px;height:32px;padding:4px;border-radius:50%;background:linear-gradient(145deg,#f4613a,#d8330d);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),2px 3px 6px -1px rgba(160,50,20,.5);fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:1200px) and (min-width:901px){.pn{--p:2.1rem;--g:2.2rem}.pn .step{padding-right:1.4rem}.pn .step-desc{font-size:.96rem}.ct dl{gap:1.3rem 1.2rem}.ct dd{font-size:1.02rem}.ct dl div{column-gap:.75rem}.ct-tel b{font-size:2.6rem}.ct-tel,.ct-n{padding:1.2rem 1.1rem 1.2rem 1.5rem}.ct-n b{font-size:1.95rem}.ct-n em{font-size:.94rem;padding-right:.95rem}.pn .faq-a,.pn .faq-item.open .faq-a{padding:1.9rem 2rem}.pn .faq-a-inner{font-size:1.06rem;line-height:1.75}.pn .faq-a-inner::before{font-size:1.32rem;margin-bottom:1.1rem;padding-bottom:1.1rem}}
+@media(max-width:900px){.pn,.mb,.map-wrap{border-radius:24px}.pn{padding:1.7rem 1.25rem 1.4rem}.pn-2,.ask.pn-2{grid-template-columns:minmax(0,1fr);gap:1.8rem}
+.pn .process-steps{display:block;padding:0 0 .5rem}.pn .step,.pn .step:last-child{display:grid;grid-template-columns:46px 1fr;column-gap:1.05rem;padding:0 0 1.5rem}.pn .step-num{grid-row:1/4}.pn .step-title{margin:0 0 .1rem}.pn .step-ko{margin-bottom:.35rem}.pn .step>*:not(.step-num){grid-column:2}.pn .step:not(:last-child)::after{left:20px;right:auto;top:58px;bottom:12px;width:6px;height:auto}
+.ask.pn-2{padding-top:1.9rem}.pn .pick{gap:.6rem}.pn .pick button{font-size:1rem}
+.pn.faq-list{padding:.6rem 1.25rem;display:block}.pn .faq-item+.faq-item{border-radius:0;box-shadow:0 -1px 0 rgba(96,104,128,.17),inset 0 1px 0 #fff}.pn .faq-q{padding:.95rem 0;font-size:1.05rem;gap:.8rem}.pn .faq-q>span:first-child{gap:.9rem;flex:1}.pn .faq-q-mark{width:42px;height:42px;font-size:1.25rem}.pn .faq-q-icon{width:36px;height:36px}
+.pn .faq-a-inner{margin:.1rem 0 1.2rem;padding:1.15rem 1.25rem;border-radius:18px;background:var(--well);box-shadow:var(--in);font-size:1.03rem;line-height:1.75}.faq-w,.faq-list>a.kk.kk-b{display:none!important}
+.ct dl{grid-template-columns:1fr 1fr;gap:1.2rem 1rem;padding-top:1.7rem}.ct dl div:nth-child(n+3){grid-column:1/3}.pn .contact-text{margin:1rem 0 1.7rem}.ct-tel{padding:1rem .95rem .95rem 1.3rem}.ct-tel b{font-size:2.45rem;letter-spacing:.03em}.ct-tel svg{width:56px;height:56px;padding:17px}}
+@media(max-width:560px){.ct-n{flex-direction:column;gap:.95rem;padding:1.15rem 1rem 1.1rem;text-align:center}.ct-n b{font-size:2.4rem}}
+@media(max-width:385px){.ct-tel{gap:.6rem;padding-left:1.05rem}.ct-tel b{font-size:2.1rem}.ct-tel svg{width:50px;height:50px;padding:15px}.pn .pick button{font-size:.94rem}}
+@media(max-width:768px){#contact{padding-bottom:calc(6.4rem + env(safe-area-inset-bottom))}}
+/* 관리자 로그인 : 오른쪽 단추들과 한 줄 */
+.leo-x.ad-t{top:calc(50% + 86px)}html:has(.leo-g.on) .ad-t{opacity:0;pointer-events:none}@media(max-width:900px),(max-height:500px){.leo-x.ad-t{top:calc(50% + 74px)}}
+@media(max-height:500px) and (min-width:769px){html .vc-widget{top:252px}html .leo-x{top:275px}html .leo-x.ad-t,html .leo-g{top:318px}}   /* 가로 휴대폰 : 카톡 단추 아래로 */
 /* 맨 위 로고 = 도자기 양각 (v3/logo.js), 옛 그림은 자리만 */
 a.logo{position:relative}.lg-on .logo-svg{visibility:hidden}.lg-on .logo-svg *{animation:none!important}
+/* 사진 올리기 · 순서 창 : 왼쪽 사진 목록 / 오른쪽 올리는 칸 + 저장 (5 · 6 · 7번과 같은 틀) */
+.gm-overlay{padding:24px}
+.gx{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:1.5rem 2rem;width:min(1180px,100%);height:min(840px,calc(100vh - 48px));height:min(840px,calc(100dvh - 48px));padding:2.1rem 2.3rem 2.3rem;border-radius:28px;background:var(--face);box-shadow:0 30px 80px rgba(30,34,45,.4),inset 0 1.5px 0 #fff}
+.gx-h{grid-column:1/-1;display:flex;align-items:center;gap:1rem}.gx-h h3{margin:0;font:700 1.75rem/1.3 var(--sans);letter-spacing:-.05em;color:var(--ink)}
+.gx-h b{flex:none;padding:.42rem .95rem;border-radius:99px;background:var(--well);box-shadow:var(--in-s);font:700 1rem/1.2 var(--sans);letter-spacing:-.02em;color:var(--laser);font-variant-numeric:tabular-nums}.gx-h p i{display:none;font-style:normal}@media(hover:none),(pointer:coarse){.gx-h p i{display:inline}}.gx-h p{margin:0;font:500 1rem/1.4 var(--sans);letter-spacing:-.02em;color:var(--ink-dim)}
+.gx-x{flex:none;width:46px;height:46px;margin-left:auto;padding:0;border:0;border-radius:50%;background:var(--face);box-shadow:var(--up-s);font:500 1.5rem/1 var(--sans);color:var(--ink-dim);cursor:pointer}.gx-x:hover{color:var(--laser)}
+.gx-w{min-height:0;overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));align-content:start;gap:14px;padding:18px;border-radius:24px;background:var(--well);box-shadow:var(--in);scrollbar-width:thin;scrollbar-color:#b4bac8 transparent}
+.gx-w:empty::before{content:'아직 올린 사진이 없습니다';grid-column:1/-1;padding:3rem 0;text-align:center;font:500 1.05rem/1.5 var(--sans);color:var(--ink-dim)}
+.gx-t{position:relative;padding:7px 7px 0;border-radius:19px;background:var(--face);box-shadow:3px 4px 10px -2px rgba(84,93,120,.34),inset 0 1px 0 #fff;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.gx-t:focus-visible,.gx button:focus-visible{outline:3px solid var(--laser);outline-offset:2px}
+.gx-t img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:13px;background:#dfe3ea;pointer-events:none}.gx-t.c img{object-fit:contain;padding:6px}
+.gx-t div{display:flex;align-items:center;justify-content:space-between;height:42px;padding-left:7px}.gx-t b{font:400 1.3rem/1 'Bebas Neue',var(--sans);letter-spacing:.04em;color:var(--ink);padding-top:.12em}
+.gx-t button{width:40px;height:40px;padding:0;border:0;background:none;color:#7d8496;cursor:pointer;display:grid;place-items:center;border-radius:50%}.gx-t button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.gx-t button:hover,.gx-t.sel button{color:var(--laser)}
+.gx-t.mv b{color:var(--laser)}.gx-t.sel{box-shadow:0 0 0 3px var(--laser)}
+.gx-t.drag{background:none;box-shadow:var(--in)}.gx-t.drag>*{opacity:.16}.gx-g{position:fixed;left:0;top:0;z-index:12500;pointer-events:none;box-shadow:0 18px 34px -8px rgba(50,58,82,.55)}
+.gx-r{min-height:0;display:flex;flex-direction:column;gap:1.1rem}
+.gx-d{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;padding:1.2rem;border:0;border-radius:24px;background:var(--well);box-shadow:var(--in);font:700 1.35rem/1.5 var(--sans);letter-spacing:-.045em;color:var(--ink);cursor:pointer;transition:box-shadow .2s}
+.gx-d i{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:var(--face);box-shadow:var(--up-s);font:300 2.6rem/1 var(--sans);color:var(--laser);transition:transform .25s}.gx-d em{font-style:normal;color:var(--laser)}.gx-d .m{display:none}.gx-d:hover i,.drop .gx-d i{transform:scale(1.08)}.drop .gx-d{box-shadow:var(--in),0 0 0 3px var(--laser)}
+.gx-m{margin:0;font:600 1.02rem/1.5 var(--sans);letter-spacing:-.03em;color:var(--ink);text-align:center;word-break:keep-all}.gx-m:empty{display:none}
+.gx-b{display:grid;grid-template-columns:1fr 1.25fr;gap:.8rem}.gx-b button{height:62px;padding:0 .6rem;border:0;border-radius:99px;font:700 1.1rem/1 var(--sans);letter-spacing:-.04em;cursor:pointer;white-space:nowrap}#gmUndo:enabled{background:var(--face);box-shadow:var(--up-s);color:var(--ink)}
+.gx-b button:disabled{cursor:default;opacity:1;background:var(--well);box-shadow:var(--in-s);color:#7a8091}
+@media(max-width:1000px) and (min-width:769px){.gx{padding:1.4rem 1.6rem 1.6rem;gap:1.1rem 1.4rem}.gx{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr)}.gx-w{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}.gx-d{font-size:1.15rem}}
+@media(max-height:560px) and (min-width:769px){.gm-overlay{padding:10px}.gx{height:calc(100vh - 20px);height:calc(100dvh - 20px);padding:.9rem 1.2rem 1.1rem;gap:.8rem 1.2rem}.gx-h h3{font-size:1.35rem}.gx-d{gap:.7rem;font-size:1.05rem}.gx-d i{width:52px;height:52px;font-size:1.8rem}.gx-b button{height:50px}}
+@media(max-width:768px){.gm-overlay{padding:10px}.gx{height:calc(100vh - 20px);height:calc(100dvh - 20px);grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto auto;gap:.9rem;padding:1.1rem 1rem 1rem;border-radius:26px}
+.gx-h{flex-wrap:wrap;gap:.15rem .7rem;position:relative;padding-right:54px}.gx-h h3{font-size:1.38rem}.gx-h b{font-size:.95rem;padding:.35rem .75rem}.gx-h p{flex-basis:100%;font-size:.98rem}.gx-x{position:absolute;right:0;top:0}
+.gx-r{display:contents}.gx-d{order:1;flex-direction:row;gap:.8rem;min-height:66px;padding:.5rem 1rem;border-radius:22px;font-size:1.12rem}.gx-d i{width:46px;height:46px;font-size:1.7rem}.gx-d .p{display:none}.gx-d .m{display:inline}
+.gx-w{order:2;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:10px;padding:12px;border-radius:22px}.gx-t{padding:5px 5px 0;border-radius:16px}.gx-t img{border-radius:12px}.gx-t div{padding-left:6px}.gx-m{order:3}.gx-b{order:4}.gx-b button{height:56px;font-size:1.06rem}}
 </style>
 </head>
 <body>
@@ -3328,7 +3394,6 @@ if(v){set();var t=0;addEventListener('resize',function(){if(innerWidth!==w){clea
     </div>
   </div>
   <div class="gallery-admin">
-    <button class="gal-btn" id="galAdminBtn">사진 관리</button>
   </div>
 </section>
 
@@ -3339,6 +3404,7 @@ if(v){set();var t=0;addEventListener('resize',function(){if(innerWidth!==w){clea
     <h2 class="section-title">PROCESS <span style="font-size:0.5em;opacity:0.7;">레이저 커팅 작업 절차</span></h2>
     <span class="section-title-ko">— 작업 절차</span>
   </div>
+  <div class="pn pn-p">
   <div class="process-steps">
     <div class="step">
       <div class="step-num">01</div>
@@ -3365,9 +3431,9 @@ if(v){set();var t=0;addEventListener('resize',function(){if(innerWidth!==w){clea
       <p class="step-desc">완성품 검수 후 안전하게 포장하여 약속된 일정에 납품해 드립니다.</p>
     </div>
   </div>
-  <div class="ask" id="ask">
+  <div class="ask pn-2" id="ask">
     <div class="ask-q">
-      <h3>눌러서 고르거나,<br>직접 쓰셔도 됩니다.</h3>
+      <h3>눌러서 고르거나,<br><span>직접 쓰셔도 됩니다.</span></h3>
       <div class="a-row"><b>어디에 쓰시나요?</b><div class="pick" data-k="use"><button type="button">무대</button><button type="button">전시</button><button type="button">드라마 · 영화</button><button type="button">CF</button><button type="button">방송</button><button type="button">인테리어</button><button type="button">개인 작업</button></div></div>
       <div class="a-row"><b>무엇이 있으신가요?</b><div class="pick" data-k="have"><button type="button">도면</button><button type="button">스케치 · 사진</button><button type="button">아직 생각만</button></div></div>
       <div class="a-row"><b>언제 필요하세요?</b><div class="pick" data-k="when"><button type="button">급해요</button><button type="button">이번 주</button><button type="button">여유 있어요</button></div></div>
@@ -3380,36 +3446,20 @@ if(v){set();var t=0;addEventListener('resize',function(){if(innerWidth!==w){clea
       <p class="ask-n">친구 추가도, 초대도, 전화번호 저장도 필요 없습니다. 도면 파일도 대화창에 바로 올리시면 됩니다.</p>
     </div>
   </div>
+  </div>
 </section>
 
 <!-- 사진 관리 팝업 -->
 <div class="gm-overlay" id="gmOverlay">
-  <div class="gm-box">
-    <button class="gm-close" id="gmClose" aria-label="닫기">×</button>
-    <h3 class="gm-title">사진 올리기 · 순서</h3>
-    <div class="gm-sub">LEOLASER GALLERY</div>
-
-    <!-- 1단계: 비밀번호 -->
-    <div id="gmAuth">
-      <div class="gm-pw-row">
-        <input type="password" class="gm-input" id="gmPw" placeholder="비밀번호" inputmode="numeric">
-        <button class="gal-btn primary" id="gmPwBtn">확인</button>
-      </div>
-      <div class="gm-msg" id="gmAuthMsg"></div>
+  <div class="gx" role="dialog" aria-modal="true" aria-label="사진 올리기 · 순서">
+    <div class="gx-h"><h3>사진 올리기 · 순서</h3><b id="gmCount"></b><p>사진을 <i>꾹 눌러 </i>끌면 순서가 바뀝니다</p><button type="button" class="gx-x" id="gmClose" aria-label="닫기">×</button></div>
+    <div class="gx-w" id="gmThumbs"></div>
+    <div class="gx-r">
+      <button type="button" class="gx-d" id="gmDrop"><i>+</i><span class="p">사진을 여기에 놓거나<br><em>눌러서 고르세요</em></span><span class="m">사진 고르기</span></button>
+      <p class="gx-m" id="gmMsg" aria-live="polite"></p>
+      <div class="gx-b"><button type="button" id="gmUndo">되돌리기</button><button type="button" class="ad-go" id="gmOrderSave">순서 저장</button></div>
     </div>
-
-    <!-- 2단계: 업로드 -->
-    <div id="gmPanel" class="gm-hide">
-      <div class="gm-drop" id="gmDrop">
-        <div class="gm-drop-icon">＋</div>
-        <div class="gm-drop-txt">여기로 사진을 끌어다 놓거나 눌러서 선택<br><small>여러 장 한꺼번에 가능</small></div>
-      </div>
-      <input type="file" id="gmFile" accept="image/*" multiple style="display:none">
-      <div class="gm-manage-label" id="gmManageLabel">올린 사진 <small>· 사진을 끌어서 순서를 바꾸고 ‘순서 저장’을 누르세요</small></div>
-      <div class="gm-thumbs" id="gmThumbs"></div>
-      <button class="gm-order-save" id="gmOrderSave">순서 저장</button>
-      <div class="gm-msg" id="gmMsg"></div>
-    </div>
+    <input type="file" id="gmFile" accept="image/*" multiple hidden>
   </div>
 </div>
 
@@ -3428,39 +3478,41 @@ if(v){set();var t=0;addEventListener('resize',function(){if(innerWidth!==w){clea
     <h2 class="section-title">FAQ <span style="font-size:0.5em;opacity:0.7;">합판 레이저 커팅 자주 묻는 질문</span></h2>
     <span class="section-title-ko">— 자주 묻는 질문</span>
   </div>
-  <div class="faq-list">
+  <div class="pn faq-list">
     <div class="faq-item">
-      <button class="faq-q"><span><span class="faq-q-mark">Q.01</span>목공의 종류가 많은데 어떠한 목공 쪽 작업을 많이 하시나요?</span><span class="faq-q-icon"></span></button>
-      <div class="faq-a"><div class="faq-a-inner">무대, CF, 전시, 드라마, 영화, 세트, 인테리어 등 모든 분야의 목공 작업을 하고 있습니다.</div></div>
+      <button class="faq-q"><span><b class="faq-q-mark">01</b><span>목공의 종류가 많은데 어떠한 목공 쪽 작업을 많이 하시나요?</span></span><span class="faq-q-icon"></span></button>
+      <div class="faq-a"><div class="faq-a-inner" data-q="목공의 종류가 많은데 어떠한 목공 쪽 작업을 많이 하시나요?">무대, CF, 전시, 드라마, 영화, 세트, 인테리어 등 모든 분야의 목공 작업을 하고 있습니다.</div></div>
     </div>
     <div class="faq-item">
-      <button class="faq-q"><span><span class="faq-q-mark">Q.02</span>레이저 커팅만 하나요, 제작도 해 주나요?</span><span class="faq-q-icon"></span></button>
-      <div class="faq-a"><div class="faq-a-inner">둘 다 합니다. 레이저 커팅만 맡기셔도 되고, 목수가 직접 조립해 완성품으로 만들어 드리기도 합니다. 어디까지 필요하신지 비즈니스 카카오톡으로 알려 주세요.</div></div>
+      <button class="faq-q"><span><b class="faq-q-mark">02</b><span>레이저 커팅만 하나요, 제작도 해 주나요?</span></span><span class="faq-q-icon"></span></button>
+      <div class="faq-a"><div class="faq-a-inner" data-q="레이저 커팅만 하나요, 제작도 해 주나요?">둘 다 합니다. 레이저 커팅만 맡기셔도 되고, 목수가 직접 조립해 완성품으로 만들어 드리기도 합니다. 어디까지 필요하신지 비즈니스 카카오톡으로 알려 주세요.</div></div>
     </div>
     <div class="faq-item">
-      <button class="faq-q"><span><span class="faq-q-mark">Q.03</span>합판과 MDF 레이저 커팅, 어떤 소재까지 가공이 가능한가요?</span><span class="faq-q-icon"></span></button>
-      <div class="faq-a"><div class="faq-a-inner">합판과 MDF만을 전문으로 다룹니다. 다른 목재나 비목재 소재는 작업하지 않습니다. 한 가지에 집중하기에 그만큼 더 깔끔하고 정확한 절단을 약속드립니다.</div></div>
+      <button class="faq-q"><span><b class="faq-q-mark">03</b><span>합판과 MDF 레이저 커팅, 어떤 소재까지 가공이 가능한가요?</span></span><span class="faq-q-icon"></span></button>
+      <div class="faq-a"><div class="faq-a-inner" data-q="합판과 MDF 레이저 커팅, 어떤 소재까지 가공이 가능한가요?">합판과 MDF만을 전문으로 다룹니다. 다른 목재나 비목재 소재는 작업하지 않습니다. 한 가지에 집중하기에 그만큼 더 깔끔하고 정확한 절단을 약속드립니다.</div></div>
     </div>
     <div class="faq-item">
-      <button class="faq-q"><span><span class="faq-q-mark">Q.04</span>최대 가공 두께는 어떻게 되나요?</span><span class="faq-q-icon"></span></button>
-      <div class="faq-a"><div class="faq-a-inner"><strong style="color:var(--laser)">MDF 기준 최대 30T</strong>까지 자릅니다. 합판은 종류에 따라 다르니 두께를 알려 주시면 바로 확인해 드립니다.</div></div>
+      <button class="faq-q"><span><b class="faq-q-mark">04</b><span>최대 가공 두께는 어떻게 되나요?</span></span><span class="faq-q-icon"></span></button>
+      <div class="faq-a"><div class="faq-a-inner" data-q="최대 가공 두께는 어떻게 되나요?"><strong style="color:var(--laser)">MDF 기준 최대 30T</strong>까지 자릅니다. 합판은 종류에 따라 다르니 두께를 알려 주시면 바로 확인해 드립니다.</div></div>
     </div>
     <div class="faq-item">
-      <button class="faq-q"><span><span class="faq-q-mark">Q.05</span>어떤 도면 형식을 보내면 되나요?</span><span class="faq-q-icon"></span></button>
-      <div class="faq-a"><div class="faq-a-inner"><strong style="color:var(--laser)">오토캐드(DWG, DXF), 일러스트레이터(AI), PDF</strong> 파일로 작업이 가능합니다. 도면은 <a class="kk-in" href="https://pf.kakao.com/_XWxbGX/chat" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#kB" fill="#fee500" stroke="#caa400" stroke-width="1.6"/><path d="M15 19.4h18M15 25.4h11" fill="none" stroke="#2b2600" stroke-width="3.4" stroke-linecap="round"/></svg>비즈니스 카카오톡</a>으로 보내 주세요. 친구 추가나 전화번호 저장 없이 바로 보내실 수 있습니다. 소재(합판/MDF), 두께, 수량을 함께 알려주시면 1시간 내에 정확한 견적을 회신드립니다.</div></div>
+      <button class="faq-q"><span><b class="faq-q-mark">05</b><span>어떤 도면 형식을 보내면 되나요?</span></span><span class="faq-q-icon"></span></button>
+      <div class="faq-a"><div class="faq-a-inner" data-q="어떤 도면 형식을 보내면 되나요?"><strong style="color:var(--laser)">오토캐드(DWG, DXF), 일러스트레이터(AI), PDF</strong> 파일로 작업이 가능합니다. 도면은 <a class="kk-in" href="https://pf.kakao.com/_XWxbGX/chat" target="_blank" rel="noopener"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#kB" fill="#fee500" stroke="#caa400" stroke-width="1.6"/><path d="M15 19.4h18M15 25.4h11" fill="none" stroke="#2b2600" stroke-width="3.4" stroke-linecap="round"/></svg>비즈니스 카카오톡</a>으로 보내 주세요. 친구 추가나 전화번호 저장 없이 바로 보내실 수 있습니다. 소재(합판/MDF), 두께, 수량을 함께 알려주시면 1시간 내에 정확한 견적을 회신드립니다.</div></div>
     </div>
     <div class="faq-item">
-      <button class="faq-q"><span><span class="faq-q-mark">Q.06</span>합판·MDF 레이저 커팅 소량 작업도 가능한가요?</span><span class="faq-q-icon"></span></button>
-      <div class="faq-a"><div class="faq-a-inner">네, <strong style="color:var(--laser)">1개부터 가능</strong>합니다. 시제품, 개인 공예 작업, 소규모 디스플레이 등 수량에 관계없이 문의 주세요. <strong>소량이라고 해서 단가가 올라가지 않습니다.</strong> 부담 없이 의뢰하셔도 됩니다.</div></div>
+      <button class="faq-q"><span><b class="faq-q-mark">06</b><span>합판·MDF 레이저 커팅 소량 작업도 가능한가요?</span></span><span class="faq-q-icon"></span></button>
+      <div class="faq-a"><div class="faq-a-inner" data-q="합판·MDF 레이저 커팅 소량 작업도 가능한가요?">네, <strong style="color:var(--laser)">1개부터 가능</strong>합니다. 시제품, 개인 공예 작업, 소규모 디스플레이 등 수량에 관계없이 문의 주세요. <strong>소량이라고 해서 단가가 올라가지 않습니다.</strong> 부담 없이 의뢰하셔도 됩니다.</div></div>
     </div>
     <div class="faq-item">
-      <button class="faq-q"><span><span class="faq-q-mark">Q.07</span>작업 기간은 얼마나 걸리나요?</span><span class="faq-q-icon"></span></button>
-      <div class="faq-a"><div class="faq-a-inner">작업량과 난이도에 따라 다르지만, 일반적인 가공은 <strong style="color:var(--laser)">1~2일 내 완료</strong>됩니다. 빠른 작업이 강점이며, 급한 일정의 경우 우선 처리도 가능하니 문의 시 일정을 함께 알려주세요.</div></div>
+      <button class="faq-q"><span><b class="faq-q-mark">07</b><span>작업 기간은 얼마나 걸리나요?</span></span><span class="faq-q-icon"></span></button>
+      <div class="faq-a"><div class="faq-a-inner" data-q="작업 기간은 얼마나 걸리나요?">작업량과 난이도에 따라 다르지만, 일반적인 가공은 <strong style="color:var(--laser)">1~2일 내 완료</strong>됩니다. 빠른 작업이 강점이며, 급한 일정의 경우 우선 처리도 가능하니 문의 시 일정을 함께 알려주세요.</div></div>
     </div>
     <div class="faq-item">
-      <button class="faq-q"><span><span class="faq-q-mark">Q.08</span>회사에서 꾸준히 맡겨도 되나요?</span><span class="faq-q-icon"></span></button>
-      <div class="faq-a"><div class="faq-a-inner">네, 환영합니다. 무대, 전시, 드라마, 영화, CF, 방송 세트 제작사의 작업을 맡고 있습니다. 상담부터 레이저 커팅, 제작까지 한 사람이 맡으니 일마다 다시 설명하지 않으셔도 됩니다. 물론 한 장만 필요한 개인 작업도 똑같이 해 드립니다.</div></div>
+      <button class="faq-q"><span><b class="faq-q-mark">08</b><span>회사에서 꾸준히 맡겨도 되나요?</span></span><span class="faq-q-icon"></span></button>
+      <div class="faq-a"><div class="faq-a-inner" data-q="회사에서 꾸준히 맡겨도 되나요?">네, 환영합니다. 무대, 전시, 드라마, 영화, CF, 방송 세트 제작사의 작업을 맡고 있습니다. 상담부터 레이저 커팅, 제작까지 한 사람이 맡으니 일마다 다시 설명하지 않으셔도 됩니다. 물론 한 장만 필요한 개인 작업도 똑같이 해 드립니다.</div></div>
     </div>
+    <i class="faq-w"></i>
+    <a class="kk kk-b"  href="https://pf.kakao.com/_XWxbGX/chat" target="_blank" rel="noopener"><span class="kk-i"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="translate(8 9.4) scale(.66)"><g class="bb"><use href="#kB" fill="url(#kW)"/><use href="#kH"/><path d="M15 19.4h18M15 25.4h11" fill="none" stroke="#c69c00" stroke-width="3" stroke-linecap="round"/></g></g><g class="bd"><circle cx="40.5" cy="8" r="8" fill="url(#kR)" stroke="#fff" stroke-width="1.8"/><path d="M38.8 6.3l2.3-1.6v6.9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span><span class="kk-t"><b>비즈니스 카카오톡으로 물어보기</b></span></a>
   </div>
 </section>
 
@@ -3471,42 +3523,14 @@ if(v){set();var t=0;addEventListener('resize',function(){if(innerWidth!==w){clea
     <h2 class="section-title">CONTACT <span style="font-size:0.5em;opacity:0.7;">합판 MDF 레이저 커팅 견적 문의</span></h2>
     <span class="section-title-ko">— 문의하기</span>
   </div>
-  <div class="contact-grid">
-    <div>
-      <h3 class="contact-big">
-        합판·MDF<br>커팅이<br>
-        <span class="laser-text">필요하신가요?</span>
-      </h3>
-      <p class="contact-text">
-        도면이 준비되어 있다면 바로 견적이 가능합니다.<br>
-        아이디어 단계라도 편하게 연락 주세요.<br>
-        1시간 내에 정확한 견적을 회신드립니다.
-      </p>
-    </div>
-    <div class="contact-info">
-      <div class="contact-row">
-        <div class="contact-label">대표</div>
-        <div class="contact-value">최윤도 · CHOI YUNDO</div>
-      </div>
-      <div class="contact-row">
-        <div class="contact-label">전화</div>
-        <div class="contact-value"><a href="tel:010-5005-0860"><strong>010-5005-0860</strong></a></div>
-      </div>
-      <div class="contact-row">
-        <div class="contact-label">도면 보내기</div>
-        <div class="contact-value"><a class="kk kk-b"  href="https://pf.kakao.com/_XWxbGX/chat" target="_blank" rel="noopener"><span class="kk-i"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="translate(8 9.4) scale(.66)"><g class="bb"><use href="#kB" fill="url(#kW)"/><use href="#kH"/><path d="M15 19.4h18M15 25.4h11" fill="none" stroke="#c69c00" stroke-width="3" stroke-linecap="round"/></g></g><g class="bd"><circle cx="40.5" cy="8" r="8" fill="url(#kR)" stroke="#fff" stroke-width="1.8"/><path d="M38.8 6.3l2.3-1.6v6.9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span><span class="kk-t"><b>비즈니스 카카오톡으로 보내기</b></span></a></div>
-      </div>
-      <div class="contact-row">
-        <div class="contact-label">주소</div>
-        <div class="contact-value">경기도 파주시 광탄면<br>장지산로 368번길 69-69</div>
-      </div>
-      <div class="contact-row">
-        <div class="contact-label">시간</div>
-        <div class="contact-value">평일 08:00 – 17:00</div>
-      </div>
-    </div>
-  </div>
-
+  <div class="pn pn-2 ct">
+<div class="pn-l"><h3>합판·MDF 커팅이<br><span>필요하신가요?</span></h3>
+<p class="contact-text">도면이 준비되어 있다면 바로 견적이 가능합니다.<br>아이디어 단계라도 편하게 연락 주세요.<br>1시간 내에 정확한 견적을 회신드립니다.</p>
+<dl><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.500V9.800L12 4l8 5.800v10.700zM9.500 20.500v-6h5v6"/></svg><dt>상호</dt><dd>레오</dd></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.5-4 3.500-6 7.500-6s7 2 7.500 6"/></svg><dt>대표</dt><dd>최윤도</dd></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5.300l3.400 2"/></svg><dt>시간</dt><dd>평일 08:00 – 17:00</dd></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.500s7-6.400 7-11.700a7 7 0 0 0-14 0c0 5.300 7 11.700 7 11.700z"/><circle cx="12" cy="9.800" r="2.600"/></svg><dt>주소</dt><dd>경기도 파주시 광탄면<br>장지산로 368번길 69-69</dd></div></dl></div>
+<div class="pn-r"><a class="ct-tel" href="tel:010-5005-0860"><span><i>전화</i><b>010-5005-0860</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16.400v2.700a1.800 1.800 0 0 1-2 1.800 17.800 17.800 0 0 1-7.700-2.700 17.500 17.500 0 0 1-5.400-5.400A17.800 17.800 0 0 1 3.100 5 1.800 1.800 0 0 1 4.900 3h2.700a1.800 1.800 0 0 1 1.800 1.500c.1.900.3 1.700.6 2.500a1.800 1.800 0 0 1-.4 1.900L8.500 10a14.400 14.400 0 0 0 5.400 5.400l1.100-1.100a1.800 1.800 0 0 1 1.900-.4c.8.300 1.600.5 2.500.6a1.800 1.800 0 0 1 1.600 1.900z"/></svg></a>
+<a class="kk kk-b"  href="https://pf.kakao.com/_XWxbGX/chat" target="_blank" rel="noopener"><span class="kk-i"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="translate(8 9.4) scale(.66)"><g class="bb"><use href="#kB" fill="url(#kW)"/><use href="#kH"/><path d="M15 19.4h18M15 25.4h11" fill="none" stroke="#c69c00" stroke-width="3" stroke-linecap="round"/></g></g><g class="bd"><circle cx="40.5" cy="8" r="8" fill="url(#kR)" stroke="#fff" stroke-width="1.8"/><path d="M38.8 6.3l2.3-1.6v6.9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></svg></span><span class="kk-t"><b>비즈니스 카카오톡으로 보내기</b></span></a>
+<div class="ct-n"><span><i>사업자등록번호</i><b>371-12-02029</b></span><em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 12.400l3.600 3.500 7.400-7.800"/></svg>세금계산서 발행</em></div></div>
+</div>
 
   <div id="map" style="margin-top:3.5rem;">
     <div class="section-head" style="margin-bottom:1rem;">
@@ -3540,10 +3564,6 @@ if(v){set();var t=0;addEventListener('resize',function(){if(innerWidth!==w){clea
   </div>
 </section>
 
-<footer>
-  <div>© 2026 LEOLASER · 대표 최윤도 · 010-5005-0860<br>경기도 파주시 광탄면 장지산로 368번길 69-69</div>
-  <div>CUT WITH LIGHT · MADE IN KOREA</div>
-</footer>
 
 <!-- ===== 방문자 위젯 (숨김 토글) ===== -->
 <div class="vc-widget" id="vcWidget">
@@ -3571,6 +3591,7 @@ if(v){set();var t=0;addEventListener('resize',function(){if(innerWidth!==w){clea
     </div>
   </div>
 </div>
+<button type="button" class="leo-x ad-t" id="galAdminBtn" aria-label="관리자 로그인"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.600" y="10.600" width="14.800" height="10.400" rx="3"/><path d="M8 10.400V7.600a4 4 0 0 1 8 0v2.800M12 14.600v2.400"/></svg><span>관리자 로그인</span></button>
 
 <script>
 
@@ -3663,11 +3684,12 @@ if(v){set();var t=0;addEventListener('resize',function(){if(innerWidth!==w){clea
 </div>
 
 <script>
-  document.querySelectorAll('.faq-q').forEach(btn => {
-    btn.addEventListener('click', () => {
-      btn.parentElement.classList.toggle('open');
-    });
-  });
+  (function(){var Q=[...document.querySelectorAll('.faq-q')],W=matchMedia('(min-width:901px)');
+    function on(b,v){b.parentElement.classList.toggle('open',v);b.setAttribute('aria-expanded',v)}
+    function one(b){Q.forEach(function(x){on(x,x===b)})}
+    Q.forEach(function(b){on(b,false);b.addEventListener('click',function(){W.matches?one(b):on(b,!b.parentElement.classList.contains('open'))})});
+    function fit(){one(W.matches?Q.filter(function(b){return b.parentElement.classList.contains('open')})[0]||Q[0]:null)}
+    fit();W.addEventListener&&W.addEventListener('change',fit)})();
 
   const fadeEls = document.querySelectorAll('section');
   fadeEls.forEach(el => el.classList.add('fade'));
@@ -4045,11 +4067,6 @@ if(v){set();var t=0;addEventListener('resize',function(){if(innerWidth!==w){clea
     const adminBtn = document.getElementById('galAdminBtn');
     const gmOverlay = document.getElementById('gmOverlay');
     const gmClose = document.getElementById('gmClose');
-    const gmAuth = document.getElementById('gmAuth');
-    const gmPw = document.getElementById('gmPw');
-    const gmPwBtn = document.getElementById('gmPwBtn');
-    const gmAuthMsg = document.getElementById('gmAuthMsg');
-    const gmPanel = document.getElementById('gmPanel');
     const gmDrop = document.getElementById('gmDrop');
     const gmFile = document.getElementById('gmFile');
     const gmThumbs = document.getElementById('gmThumbs');
@@ -4085,171 +4102,123 @@ if(v){set();var t=0;addEventListener('resize',function(){if(innerWidth!==w){clea
     }
     function stock() { PHOTOS.forEach((u, i) => addCard({ pid: 'p' + i, url: u })); }
 
-    // ── 사진 업로드 (태그를 붙여서 올림 → 모든 손님이 봄) ──
+    // ── 사진 올리기 · 순서 창 (소스 v3/gal.js · gal.html · gal.css) ──
+    const gmOrderSave = document.getElementById('gmOrderSave'), gmUndo = document.getElementById('gmUndo'), gmCount = document.getElementById('gmCount');
+    const calmG = matchMedia('(prefers-reduced-motion: reduce)').matches, mouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const pids = () => [...gmThumbs.children].map(t => t.dataset.pid);
+    const moved = () => pids().join('\n') !== base.join('\n');
+    let base = [], dragEl = null, saving = false, asking = false, sayT = 0, lockT = 0;
+    function say(t, keep) { clearTimeout(sayT); gmMsg.textContent = t; if (t && !keep) sayT = setTimeout(() => { gmMsg.textContent = ''; }, 7000); }
+    function face() {
+      const l = [...gmThumbs.children], m = moved();
+      l.forEach((t, i) => { t.querySelector('b').textContent = String(i + 1).padStart(2, '0'); t.setAttribute('aria-label', (i + 1) + '번째 사진'); t.classList.toggle('mv', m && base[i] !== t.dataset.pid); });
+      gmCount.textContent = l.length + '장'; gmOrderSave.disabled = gmUndo.disabled = !m || saving;
+    }
+
+    // 올리기 : 한 장씩 차례로, 못 올린 장 수도 알림
+    const Q = []; let all = 0, bad = 0, run = false;
     function uploadFiles(files) {
-      const arr = [...(files || [])].filter(f => f.type && f.type.indexOf('image/') === 0);
-      if (!arr.length) return;
-      gmMsg.textContent = '업로드 중... (0/' + arr.length + ')';
-      let done = 0;
-      const next = (i) => {
-        if (i >= arr.length) { dirty = true; gmMsg.textContent = '✓ ' + arr.length + '장 올렸습니다. 갤러리 맨 뒤에 있습니다'; setTimeout(() => gmMsg.textContent = '', 5000); return; }
-        const fd = new FormData();
-        fd.append('file', arr[i]);
-        fd.append('upload_preset', PRESET);
-        fd.append('tags', TAG);
-        fetch(UP_IMG, { method: 'POST', body: fd }).then(r => r.json()).then(res => {
-          if (res.secure_url) { addCard({ pid: res.public_id, url: res.secure_url }); addThumb({ pid: res.public_id, url: res.secure_url }); }
-          done++; gmMsg.textContent = '업로드 중... (' + done + '/' + arr.length + ')';
-          next(i + 1);
-        }).catch(() => { done++; next(i + 1); });
-      };
-      next(0);
+      const a = [...(files || [])].filter(f => f.type && f.type.indexOf('image/') === 0);
+      if (!a.length) { if (files && files.length) say('사진 파일만 올릴 수 있습니다'); return; }
+      Q.push(...a); all += a.length; if (!run) next();
+    }
+    function next() {
+      const f = Q.shift();
+      if (!f) { run = false; const n = all - bad; say(bad ? (n ? n + '장을 올렸고, ' : '') + bad + '장은 올리지 못했습니다. 다시 골라 주세요' : n + '장을 맨 뒤에 올렸습니다', bad); all = bad = 0; return; }
+      run = true; say(all + '장 중 ' + (all - Q.length) + '번째 사진을 올리는 중입니다', true);
+      const fd = new FormData(); fd.append('file', f); fd.append('upload_preset', PRESET); fd.append('tags', TAG);
+      fetch(UP_IMG, { method: 'POST', body: fd }).then(r => r.json()).then(res => {
+        if (!res.secure_url) throw new Error();
+        const p = { pid: res.public_id, url: res.secure_url }; addCard(p); base.push(p.pid); addThumb(p); face(); gmThumbs.scrollTop = 1e6;
+      }).catch(() => { bad++; }).then(next);
     }
 
-    // ── 관리 팝업 안의 썸네일(삭제 가능 + 드래그 정렬) 추가 ──
-    const gmOrderSave = document.getElementById('gmOrderSave');
-    let dragEl = null;
-
-    function renumberThumbs() {
-      const ths = [...gmThumbs.querySelectorAll('.gm-thumb')];
-      ths.forEach((t, i) => {
-        let num = t.querySelector('.gm-order-num');
-        if (!num) { num = document.createElement('span'); num.className = 'gm-order-num'; t.insertBefore(num, t.firstChild); }
-        num.textContent = String(i + 1).padStart(2, '0');
-      });
-      // 사진이 2장 이상일 때만 순서 저장 버튼 보이기
-      gmOrderSave.classList.toggle('show', ths.length >= 2);
+    // 순서 바꾸기 : 끌기(마우스) · 꾹 눌러 끌기(손가락) · 화살표 키
+    function place(t, ref) {
+      const l = [...gmThumbs.children], r = l.map(x => x.getBoundingClientRect());
+      gmThumbs.insertBefore(t, ref); if (calmG) return; lockT = performance.now() + 130;
+      l.forEach(x => x.getAnimations().forEach(a => a.cancel()));
+      l.forEach((x, i) => { const n = x.getBoundingClientRect(), dx = r[i].left - n.left, dy = r[i].top - n.top; if (dx || dy) x.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: 200, easing: 'cubic-bezier(.2,.8,.3,1)' }); });
     }
-
+    function over(e) {
+      const t = e && e.closest && e.closest('.gx-t'); if (!dragEl || !t || t === dragEl || t.parentNode !== gmThumbs || performance.now() < lockT) return;
+      const l = [...gmThumbs.children]; place(dragEl, l.indexOf(dragEl) < l.indexOf(t) ? t.nextSibling : t); face();
+    }
+    function drop() { if (dragEl) dragEl.classList.remove('drag'); dragEl = null; face(); }
     function addThumb(photo) {
-      const t = document.createElement('div');
-      t.className = 'gm-thumb';
-      t.dataset.pid = photo.pid;
-      t.setAttribute('draggable', 'true');
-      t.innerHTML = '<img src="' + leoTh(photo.url) + '" alt="" draggable="false"><button class="gm-del" title="빼기">×</button>';
-      t.querySelector('.gm-del').addEventListener('click', () => removePhoto(photo.pid, photo.url));
-
-      // ── PC 마우스 드래그 ──
-      t.addEventListener('dragstart', (e) => {
-        dragEl = t; t.classList.add('dragging');
-        try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', photo.pid); } catch(_){}
+      const t = document.createElement('div'), src = leoTh(photo.url);
+      t.className = 'gx-t' + (/c_fill/.test(src) || src === photo.url ? '' : ' c'); t.dataset.pid = photo.pid; t.tabIndex = 0; t.setAttribute('role', 'group'); t.draggable = mouse;
+      t.innerHTML = '<img alt="" draggable="false" decoding="async"><div><b></b><button type="button" aria-label="이 사진 지우기" title="지우기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7M10.3 10.8v5.4M13.7 10.8v5.4"/></svg></button></div>';
+      t.firstChild.src = src;
+      t.querySelector('button').addEventListener('click', () => removePhoto(t, photo));
+      t.addEventListener('dragstart', (e) => { dragEl = t; try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', photo.pid); } catch (_) {} setTimeout(() => { if (dragEl === t) t.classList.add('drag'); }); });
+      t.addEventListener('dragend', drop);
+      t.addEventListener('keydown', (e) => {
+        const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (!d || e.target !== t) return; e.preventDefault();
+        const o = d < 0 ? t.previousSibling : t.nextSibling; if (!o) return; place(t, d < 0 ? o : o.nextSibling); face(); t.focus({ preventScroll: true }); t.scrollIntoView({ block: 'nearest' });
       });
-      t.addEventListener('dragend', () => {
-        t.classList.remove('dragging');
-        gmThumbs.querySelectorAll('.drop-target').forEach(x => x.classList.remove('drop-target'));
-        dragEl = null; renumberThumbs();
-      });
-      t.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        if (!dragEl || dragEl === t) return;
-        const ths = [...gmThumbs.querySelectorAll('.gm-thumb')];
-        if (ths.indexOf(dragEl) < ths.indexOf(t)) gmThumbs.insertBefore(dragEl, t.nextSibling);
-        else gmThumbs.insertBefore(dragEl, t);
-      });
-
-      // ── 모바일 터치 드래그 ──
-      let touchTimer = null;
+      let tm = 0, g = null, x0 = 0, y0 = 0, x = 0, y = 0, raf = 0;
+      const ghost = () => { if (g) g.style.transform = 'translate(' + (x - x0) + 'px,' + (y - y0) + 'px) scale(1.06)', g.querySelector('b').textContent = t.querySelector('b').textContent; };
+      const roll = () => { if (!g) return; const r = gmThumbs.getBoundingClientRect(), d = y < r.top + 50 ? y - r.top - 50 : y > r.bottom - 50 ? y - r.bottom + 50 : 0; if (d) { gmThumbs.scrollTop += Math.max(-14, Math.min(14, d / 4)); over(document.elementFromPoint(x, Math.max(r.top + 4, Math.min(r.bottom - 4, y)))); } raf = requestAnimationFrame(roll); };
+      const end = () => { clearTimeout(tm); if (g) { cancelAnimationFrame(raf); g.remove(); g = null; drop(); } };
       t.addEventListener('touchstart', (e) => {
-        touchTimer = setTimeout(() => { dragEl = t; t.classList.add('dragging'); }, 180);
+        clearTimeout(tm); if (e.touches.length > 1 || e.target.closest('button')) { end(); return; } const p = e.touches[0]; x = p.clientX; y = p.clientY; const sx = x, sy = y;
+        tm = setTimeout(() => { const r = t.getBoundingClientRect(); x0 = sx - r.left; y0 = sy - r.top; g = t.cloneNode(true); g.className += ' gx-g'; g.style.width = r.width + 'px'; gmOverlay.appendChild(g); dragEl = t; t.classList.add('drag'); ghost(); roll(); }, 230);
       }, { passive: true });
       t.addEventListener('touchmove', (e) => {
-        if (!dragEl) { clearTimeout(touchTimer); return; }
-        e.preventDefault();
-        const touch = e.touches[0];
-        const over = document.elementFromPoint(touch.clientX, touch.clientY);
-        const overThumb = over && over.closest ? over.closest('.gm-thumb') : null;
-        if (overThumb && overThumb !== dragEl && gmThumbs.contains(overThumb)) {
-          const ths = [...gmThumbs.querySelectorAll('.gm-thumb')];
-          if (ths.indexOf(dragEl) < ths.indexOf(overThumb)) gmThumbs.insertBefore(dragEl, overThumb.nextSibling);
-          else gmThumbs.insertBefore(dragEl, overThumb);
-        }
+        const p = e.touches[0]; if (!g) { if (Math.hypot(p.clientX - x, p.clientY - y) > 8) clearTimeout(tm); return; }
+        e.preventDefault(); x = p.clientX; y = p.clientY; over(document.elementFromPoint(x, y)); ghost();
       }, { passive: false });
-      t.addEventListener('touchend', () => {
-        clearTimeout(touchTimer);
-        if (dragEl) { dragEl.classList.remove('dragging'); dragEl = null; renumberThumbs(); }
-      });
-
+      t.addEventListener('touchend', end); t.addEventListener('touchcancel', end);
+      t.addEventListener('contextmenu', (e) => { if (g || !mouse) e.preventDefault(); });
       gmThumbs.appendChild(t);
-      var lbl = document.getElementById('gmManageLabel'); if (lbl) lbl.style.display = '';
-      renumberThumbs();
     }
+    gmThumbs.addEventListener('dragover', (e) => { if (dragEl) { e.preventDefault(); over(e.target); } });
+    gmThumbs.addEventListener('drop', (e) => { if (dragEl) e.preventDefault(); });
+    gmUndo.addEventListener('click', () => { const l = [...gmThumbs.children]; base.forEach(p => { const t = l.find(x => x.dataset.pid === p); if (t) gmThumbs.appendChild(t); }); face(); });
 
-    // ── 순서 저장 ──
-    gmOrderSave.addEventListener('click', () => {
-      const order = [...gmThumbs.querySelectorAll('.gm-thumb')].map(t => t.dataset.pid);
-      if (!order.length) return;
-      gmOrderSave.disabled = true;
-      gmMsg.textContent = '순서 저장 중...';
-      fetch('/.netlify/functions/order-photos', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ order: order, pw: PW })
-      }).then(r => r.json()).then(res => {
-        gmOrderSave.disabled = false;
-        if (res && res.ok) {
-          order.forEach(p => { const c = [...grid.children].find(x => x.dataset.pid === p); if (c) grid.appendChild(c); }); leoGalNew();
-          gmMsg.textContent = '✓ 순서 저장 완료!';
-          setTimeout(() => closeModal(), 400);
-        } else {
-          gmMsg.textContent = '순서 저장 실패: ' + ((res && res.error) || '');
-          setTimeout(() => gmMsg.textContent = '', 5000);
-        }
-      }).catch(() => {
-        gmOrderSave.disabled = false;
-        gmMsg.textContent = '순서 저장 실패 (연결 오류)';
-        setTimeout(() => gmMsg.textContent = '', 5000);
-      });
-    });
+    function save() {
+      const order = pids(); if (!order.length || saving) return Promise.resolve(false);
+      saving = true; face(); say('순서를 저장하는 중입니다', true);
+      return fetch('/.netlify/functions/order-photos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ order: order, pw: PW }) }).then(r => r.json()).then(res => {
+        if (!res || !res.ok) throw new Error((res && res.error) || '');
+        base = order.concat(base.filter(p => order.indexOf(p) < 0));
+        base.forEach(p => { const c = [...grid.children].find(x => x.dataset.pid === p); if (c) grid.appendChild(c); }); leoGalNew();
+        saving = false; face(); say('순서를 저장했습니다'); return true;
+      }).catch((e) => { saving = false; face(); say('순서를 저장하지 못했습니다. ' + (e && e.message && !/fetch|JSON/i.test(e.message) ? e.message : '다시 해 주세요'), true); return false; });
+    }
+    gmOrderSave.addEventListener('click', () => { save(); });
 
-    // ── 사진 완전 삭제 ──
-    function removePhoto(pid, url) {
-      leoDel(url).then(ok => { if (!ok) return; const t = [...gmThumbs.children].find(x => x.dataset.pid === pid); if (t) t.remove(); renumberThumbs(); gmMsg.textContent = '사진을 지웠습니다'; setTimeout(() => gmMsg.textContent = '', 5000); });
+    function removePhoto(t, photo) {
+      t.classList.add('sel'); window.leoErr = '';
+      leoDel(photo.url).then(ok => { t.classList.remove('sel'); if (ok) { base = base.filter(p => p !== photo.pid); t.remove(); face(); say('사진을 지웠습니다'); } else if (window.leoErr) say(window.leoErr, true); });
     }
     window.leoGalNew = () => { grid.querySelectorAll('.gi-corner').forEach((c, i) => { c.textContent = '// ' + String(i + 1).padStart(2, '0'); }); refreshItems(); };
-    window.leoGalClose = () => closeModal();
 
-    // ── 팝업 열고/닫기 ──
-    function openModal() {
-      gmOverlay.classList.add('open');
-      gmAuth.classList.remove('gm-hide');
-      gmPanel.classList.add('gm-hide');
-      gmPw.value = ''; gmAuthMsg.textContent = ''; gmMsg.textContent = '';
-      gmOrderSave.disabled = false; gmOrderSave.classList.remove('show');
-      document.documentElement.classList.remove('laser-on');
-    }
+    // 열기 · 닫기 (저장 안 한 순서가 있으면 물어봄)
+    window.leoGal = (pw) => {
+      if (!fromServer) { alert('갤러리 서버에 연결되지 않았습니다. 새로고침한 뒤 다시 해 주세요.'); return; }
+      PW = pw; if (!run) say(''); gmThumbs.innerHTML = ''; grid.querySelectorAll('.gallery-item[data-pid]').forEach(c => addThumb({ pid: c.dataset.pid, url: c.dataset.full })); base = pids(); face();
+      gmOverlay.classList.add('open'); gmThumbs.scrollTop = 0; document.documentElement.classList.remove('laser-on');
+    };
+    function shutGal() { gmOverlay.classList.remove('open'); leoWk(); if (mouse) document.documentElement.classList.add('laser-on'); return true; }
     function closeModal() {
-      gmOverlay.classList.remove('open');
-      leoWk();
-      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) document.documentElement.classList.add('laser-on');
+      if (saving || asking) return Promise.resolve(false); if (!moved()) return Promise.resolve(shutGal());
+      asking = true;
+      return leoAsk('바꾼 순서를 저장할까요?', '저장하지 않으면 원래 순서로 돌아갑니다.', '', [['계속하기', ''], ['저장 안 함', 'no'], ['저장', 'ok', 'ad-go']]).then(v => { asking = false; return v === 'no' ? shutGal() : v === 'ok' ? save().then(k => k && shutGal()) : false; });
     }
-    function unlock() {
-        gmAuth.classList.add('gm-hide');
-        gmPanel.classList.remove('gm-hide');
-        // 현재 갤러리의 업로드 사진들을 팝업 썸네일로 채움
-        gmThumbs.innerHTML = '';
-        const uploaded = grid.querySelectorAll('.gallery-item[data-pid]');
-        uploaded.forEach(c => { addThumb({ pid: c.dataset.pid, url: c.dataset.full }); });
-        document.getElementById('gmManageLabel').style.display = uploaded.length ? '' : 'none';
-
-    }
-
-    window.leoGal = (pw) => { if (!fromServer) { alert('갤러리 서버에 연결되지 않았습니다. 새로고침한 뒤 다시 해 주세요.'); return; } PW = pw; openModal(); unlock(); };
+    window.leoGalClose = closeModal;
     gmClose.addEventListener('click', closeModal);
-    gmOverlay.addEventListener('click', (e) => { if (e.target === gmOverlay) closeModal(); });
+    gmOverlay.addEventListener('mousedown', (e) => { if (e.target === gmOverlay) closeModal(); });
 
-    // 드래그&드롭 + 클릭 선택
+    // 사진 파일은 창 어디에 놓아도 올라감
+    const isF = (e) => e.dataTransfer && [...e.dataTransfer.types].indexOf('Files') >= 0;
     gmDrop.addEventListener('click', () => gmFile.click());
     gmFile.addEventListener('change', () => { uploadFiles(gmFile.files); gmFile.value = ''; });
-    ['dragenter', 'dragover'].forEach(ev => gmDrop.addEventListener(ev, (e) => { e.preventDefault(); gmDrop.classList.add('drag'); }));
-    ['dragleave', 'drop'].forEach(ev => gmDrop.addEventListener(ev, (e) => { e.preventDefault(); gmDrop.classList.remove('drag'); }));
-    gmDrop.addEventListener('drop', (e) => { if (e.dataTransfer && e.dataTransfer.files) uploadFiles(e.dataTransfer.files); });
-    document.addEventListener('keydown', (e) => {
-      if ((e.key === 'Escape' || e.key === 'Esc') && gmOverlay.classList.contains('open')) {
-        e.preventDefault();
-        e.stopPropagation();
-        closeModal();
-      }
-    }, true);
+    gmOverlay.addEventListener('dragover', (e) => { if (isF(e)) { e.preventDefault(); gmOverlay.classList.add('drop'); } });
+    gmOverlay.addEventListener('dragleave', (e) => { if (!gmOverlay.contains(e.relatedTarget)) gmOverlay.classList.remove('drop'); });
+    gmOverlay.addEventListener('drop', (e) => { gmOverlay.classList.remove('drop'); if (isF(e)) { e.preventDefault(); uploadFiles(e.dataTransfer.files); } });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && gmOverlay.classList.contains('open') && !document.querySelector('.aq.on')) { e.preventDefault(); e.stopPropagation(); closeModal(); } }, true);
 
     refreshItems();
     loadList();
@@ -4523,15 +4492,15 @@ const LEO_SETS={"w": 1000, "h": 879, "s": [[[[22, 268, "UklGRrpbAABXRUJQVlA4WAoA
   function pid(u){return decodeURIComponent(u.replace(/^.*\/upload\/(?:v\d+\/)?/,'').replace(/\.\w+$/,''))}
   function kill(u){return fetch('/.netlify/functions/delete-photo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({public_id:pid(u),pw:PW})}).then(function(r){return r.json()})}
   function del(u){if(busy||!H.contains('leo-admin'))return Promise.resolve(false);var use=S.filter(function(e){var m=M[e.dataset.pick],s=SV.M[e.dataset.pick];return m&&m.u===u||s&&s.u===u}),stuck=S.filter(function(e){var m=M[e.dataset.pick];return !top_(e)&&!e.dataset.cut&&full(e.src0)===u&&!(m&&m.u&&m.u!==u)}),nm=function(l){return l.map(function(e){return '‘'+e.dataset.pick+'’'}).join(', ')},im=CUT[u]?bgu(u,420):cut(u,'c_limit,w_420');
-    if(stuck.length)return askBox('먼저 다른 사진으로 바꿔 주세요','홈페이지 '+nm(stuck)+' 자리에 쓰이는 사진입니다. 지우면 그 자리가 빈칸이 됩니다.',im,[['닫기',''],['그 자리 사진 바꾸기','go','ad-go']]).then(function(v){if(v){if(window.leoGalClose)leoGalClose();open_(stuck[0])}return false});
+    if(stuck.length)return askBox('먼저 다른 사진으로 바꿔 주세요','홈페이지 '+nm(stuck)+' 자리에 쓰이는 사진입니다. 지우면 그 자리가 빈칸이 됩니다.',im,[['닫기',''],['그 자리 사진 바꾸기','go','ad-go']]).then(function(v){if(v)Promise.resolve(q('.gm-overlay.open')?leoGalClose():true).then(function(k){if(k)open_(stuck[0])});return false});
     return askBox('이 사진을 완전히 지울까요?',(use.length?nm(use)+' 자리에도 쓰이고 있어, 그 자리는 처음 사진으로 돌아갑니다. ':'')+'지우면 되돌릴 수 없습니다.',im,[['취소',''],['완전히 지우기','ok','ad-go']]).then(function(v){if(!v)return false;busy=true;ok.disabled=true;note('사진을 지우는 중입니다...',1);face();
       return kill(u).then(function(r){if(!r||!r.ok)throw new Error((r&&r.error)||'');var set={},g={},c=SV.C[u]||SV.B[u]||SV.M['@'+u],b=SV.B[u];use.forEach(function(e){var k=e.dataset.pick;[M,old||{}].forEach(function(o){if(o[k]&&o[k].u===u)delete o[k]});if(SV.M[k]&&SV.M[k].u===u)set[k]=null});
         delete J[u];delete CUT[u];delete BG[u];delete NEW[u];delete UP[u];delete M['@'+u];if(old)delete old['@'+u];if(cur&&cur.dataset.pick==='@'+u){busy=false;close_(true);busy=true}
         [].slice.call(D.querySelectorAll('.gallery-item')).forEach(function(x){if(x.dataset.full===u)x.remove()});if(window.leoGalNew)leoGalNew();[].slice.call(L.children).forEach(function(x){if(x.dataset.u===u)x.remove()});S.forEach(show);if(cur){mark();dial()}leoVer++;if(window.leoWk)leoWk();
         if(c){g[u]=null;var m={};m[u]=null;set[GC]={l:Object.keys(SV.C).filter(function(x){return x!==u}),m:m,g:g}}if(b)kill(b.r).catch(function(){});
         return (Object.keys(set).length?post({action:'save',set:set}):Promise.resolve({ok:true})).then(function(r){if(r&&r.ok){Object.keys(set).forEach(function(k){delete SV.M[k]});delete SV.C[u];delete SV.B[u];delete SV.M['@'+u]}return true},function(){return true})})
-      .then(function(){lock(false);note('사진을 지웠습니다');if(cur)msg.textContent='사진을 지웠습니다.';face();return true},function(x){lock(false);var s='사진을 지우지 못했습니다. '+(x&&!/fetch/i.test(x.message)&&x.message||'다시 해 주세요');note(s);if(cur)msg.textContent=s;face();return false})})}
-  window.leoDel=del;window.leoTh=function(u){return CUT[u]?bgu(u,420):cut(u,'c_fill,w_260,h_195')};
+      .then(function(){lock(false);note('사진을 지웠습니다');if(cur)msg.textContent='사진을 지웠습니다.';face();return true},function(x){lock(false);var s='사진을 지우지 못했습니다. '+(x&&!/fetch/i.test(x.message)&&x.message||'다시 해 주세요');note(s);window.leoErr=s;if(cur)msg.textContent=s;face();return false})})}
+  window.leoDel=del;window.leoAsk=askBox;window.leoTh=function(u){return CUT[u]?bgu(u,420):cut(u,'c_fill,w_260,h_195')};
   t.querySelector('input[type=file]').onchange=function(){var f=this.files[0];this.value='';if(!f||busy)return;var g=new Image(),u0=URL.createObjectURL(f);lock(true,'사진을 올리는 중입니다...');
     g.onerror=function(){URL.revokeObjectURL(u0);lock(false,'이 파일은 사진으로 열 수 없습니다. JPG 나 PNG 사진을 골라 주세요.')};
     g.onload=function(){var k=Math.min(1,2000/Math.max(g.width,g.height)),c=D.createElement('canvas'),x=c.getContext('2d');c.width=g.width*k;c.height=g.height*k;x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(g,0,0,c.width,c.height);URL.revokeObjectURL(u0);
@@ -4574,11 +4543,12 @@ const LEO_SETS={"w": 1000, "h": 879, "s": [[[[22, 268, "UklGRrpbAABXRUJQVlA4WAoA
   function note(s,k){nt.textContent=s;clearTimeout(nT);nT=k?1:setTimeout(function(){nT=0;nt.textContent=base()},6000)}
   function set(o){H.toggle('leo-admin',o);if(o&&window.leoFoldPut)leoFoldPut(100);if(!o){close_();M=copy(SV.M);CUT=copy(SV.C);BG=copy(SV.B);NEW={};UP={};J={};again=false;leoVer++;S.forEach(show);if(window.leoWk)leoWk();PW=''}face()}
   function out_(){if(busy)return;if(!left()){set(false);return}askBox('저장하지 않은 것이 있습니다',Object.keys(J).length?'배경을 지우는 중인 사진도 있습니다. 저장하지 않고 나가면 바꾼 것이 사라집니다.':'저장하지 않고 나가면 바꾼 것이 사라집니다.','',[['계속하기',''],['버리고 나가기','no'],['저장하고 나가기','ok','ad-go']]).then(function(v){if(v==='no')set(false);else if(v==='ok')save().then(function(k){if(k&&!Object.keys(J).length)set(false)})})}
+  function go2(e){if(e)scrollTo({top:e.getBoundingClientRect().top+scrollY-110,behavior:'smooth'})}
   function login(){if(H.contains('leo-admin')){out_();return}last=D.activeElement;pw.value='';am.textContent='';am.className='';bk.classList.add('on');pw.focus()}
   function shut(){bk.classList.remove('on');if(last)last.focus({preventScroll:true})}
   bx.onsubmit=function(v){v.preventDefault();if(!pw.value||go.disabled)return;PW=pw.value;go.disabled=true;am.className='';am.textContent='확인하는 중입니다...';post({action:'check'}).then(function(r){go.disabled=false;if(r&&r.ok){shut();set(true)}else{PW='';am.textContent=(r&&r.error)||'비밀번호가 맞지 않습니다';am.className='no';pw.value='';pw.focus()}}).catch(function(){PW='';go.disabled=false;am.textContent='연결 오류입니다. 다시 눌러 주세요';am.className='no'})};
   q('.ad-x').onclick=shut;bk.onmousedown=function(v){if(v.target===bk)shut()};D.addEventListener('keydown',function(v){if(v.key==='Escape'){if(aq.end)aq.end();else if(bk.classList.contains('on'))shut();else if(cur&&!busy&&!q('.gm-overlay.open'))close_()}});
-  q('#adOut').onclick=out_;q('#adGal').onclick=function(){window.leoGal(PW)};q('#galAdminBtn').addEventListener('click',login);
+  q('#adOut').onclick=out_;q('#adGal').onclick=function(){window.leoGal(PW)};q('#galAdminBtn').addEventListener('click',login);function hs(){if(location.hash==='#admin'&&!H.contains('leo-admin')){history.replaceState(null,'',location.pathname+location.search);login()}}addEventListener('hashchange',hs);hs();
 })();
 </script><script>
 /* 도면 → 완성 : 밑면 UCS 모눈 위에 도면을 그리고, 레이저 면이 바닥에서 위로 훑으며 실물이 됨. 문구도 같은 순간에 완성 (box5 1번, box5/pack.py 로 묶음) */
@@ -5010,7 +4980,7 @@ me.color=function(h,i){if(h)h.forEach(function(c,k){HP.set(hx(c),k*3)});if(i)(i.
 
 /* 마스코트 '레오' : 상자 위를 뛰어다니며 앉고 · 걷고 · 용접하고 · 존댓말로 말을 걺.  3D 는 v3/leo3d.js, 그림 자료는 leo/exp.py */
 (function(){
-var D=document,E=D.documentElement,mq=function(q){return matchMedia(q).matches},calm=mq('(prefers-reduced-motion: reduce)'),SRC='/leo.bin?v=dda3d4e7',now=function(){return performance.now()},rnd=function(a,b){return a+Math.random()*(b-a)},abs=Math.abs,cl=function(a,b,x){return x<a?a:x>b?b:x};
+var D=document,E=D.documentElement,mq=function(q){return matchMedia(q).matches},calm=mq('(prefers-reduced-motion: reduce)'),SRC='/leo.bin?v=1e22bba8',now=function(){return performance.now()},rnd=function(a,b){return a+Math.random()*(b-a)},abs=Math.abs,cl=function(a,b,x){return x<a?a:x>b?b:x};
 if(!window.Leo3D||!window.DecompressionStream)return;
 function store(o,k,v){try{if(v===undefined)return o.getItem(k);o.setItem(k,v)}catch(e){}}
 var KA=(D.querySelector('.kakao-fixed')||{}).href||'https://pf.kakao.com/_XWxbGX/chat',BT={k:['카카오톡 열기',KA],s:['도면 보내기',KA],q:['물어보기',KA],t:['전화하기','tel:010-5005-0860'],g:['작업 사진 보기','#gallery'],w:['글 만들어 보내기','#process']};
@@ -5093,23 +5063,25 @@ try{L=Leo3D(cv,{vh:VH,z:Z0,calm:calm,edge:1})}catch(e){L=null}if(!L){layer.remov
 var U=84,U0=84,F0=0,sc=1,small=false,X=0,Y=0,foot=0,spots=[],txt=[],cur=null,mode='off',jp=null,navB=90,navE=0,barH=0,docH=0;
 function rect(e){var r=e.getBoundingClientRect();return{x:r.left,y:r.top+scrollY,w:r.width,h:r.height}}
 function setSc(v){sc=v;U=U0*v;foot=F0*v}
-function size(){small=innerWidth<=900;U=(small?138:innerWidth<=1180?250:330)/4.15;cv.style.width=CW*U+'px';cv.style.height=VH*U+'px';W.style.width=CW*U+'px';W.style.height=VH*U+'px';foot=(VH/2+Z0*Math.cos(.1047))*U;H.style.cssText='left:'+(CW/2-1.5)*U+'px;width:'+3*U+'px;top:'+(foot-4.3*U)+'px;height:'+4.35*U+'px';U0=U;F0=foot;setSc(sc)}
+function size(){small=innerWidth<=900||innerHeight<=500;   // 휴대폰은 눕혀도 세로와 같은 크기 (눕히면 너비가 900 을 넘는 것도 있음)
+ U=(small?138:innerWidth<=1180?250:330)/4.15;cv.style.width=CW*U+'px';cv.style.height=VH*U+'px';W.style.width=CW*U+'px';W.style.height=VH*U+'px';foot=(VH/2+Z0*Math.cos(.1047))*U;H.style.cssText='left:'+(CW/2-1.5)*U+'px;width:'+3*U+'px;top:'+(foot-4.3*U)+'px;height:'+4.35*U+'px';U0=U;F0=foot;setSc(sc)}
 function put(){W.style.transform='translate3d('+(X-CW*U/2).toFixed(2)+'px,'+(Y-foot).toFixed(2)+'px,0) scale('+sc+')'}
 // 글 · 단추 자리를 재서, 가장 덜 가리는 자리를 고름
-var EDGE=[['top','.stage-frame','t'],['top','.hero-specs','t'],['made','#made .mb','t'],['team','#team .section-head','b'],['team','#team .t-tabs','t'],['team','#team .t-stage','t'],['team','#team li','t'],['about','#about .section-head','b'],['about','#about .about-highlight','t'],['about','#about .a-photo','t'],['services','#services .section-head','b'],['services','#services .service-card','t'],['gallery','#gallery .section-head','b'],['gallery','#gallery .w-photo','t'],['gallery','#gallery .wk-r','t'],['process','#process .section-head','b'],['process','#process .process-steps','l'],['process','#process .ask','t'],['faq','#faq .section-head','b'],['faq','#faq .faq-item','t'],['contact','#contact .section-head','b'],['contact','#contact .contact-info','t'],['map','#map .section-head,#contact .section-head~* .section-head','b'],['map','.map-wrap','t'],['map','.map-btn','t']];
+var EDGE=[['top','.stage-frame','t'],['top','.hero-specs','t'],['made','#made .mb','t'],['team','#team .section-head','b'],['team','#team .t-tabs','t'],['team','#team .t-stage','t'],['team','#team li','t'],['about','#about .section-head','b'],['about','#about .about-highlight','t'],['about','#about .a-photo','t'],['services','#services .section-head','b'],['services','#services .service-card','t'],['gallery','#gallery .section-head','b'],['gallery','#gallery .w-photo','t'],['gallery','#gallery .wk-r','t'],['process','#process .section-head','b'],['process','#process .process-steps','l'],['process','#process .pn','t'],['faq','#faq .section-head','b'],['faq','#faq .pn','t'],['contact','#contact .section-head','b'],['contact','#contact .pn','t'],['map','#map .section-head,#contact .section-head~* .section-head','b'],['map','.map-wrap','t'],['map','.map-btn','t']];
 // 휴대폰 : 제목이 모두 왼쪽이라 오른쪽에만 서던 것 → 글자가 없는 사진 아랫변에도 서고, 좌우를 번갈아 다님
-var EDGES=[['about','#about .a-photo','b'],['services','#services .service-card .photo','b'],['made','#made .mb-s','b'],['contact','#contact .contact-info','b'],['faq','#faq .faq-item:last-child','b'],['map','.map-wrap','b']],lastS=0,sideT=0;
+var EDGES=[['about','#about .a-photo','b'],['services','#services .service-card .photo','b'],['made','#made .mb-s','b'],['contact','#contact .pn','b'],['faq','#faq .pn','b'],['map','.map-wrap','b']],lastS=0,sideT=0;
 function setS(x){var q=sd(x);if(q&&q!==lastS){lastS=q;sideT=now()}}
 function sd(x){return x<innerWidth*.42?-1:x>innerWidth*.58?1:0}
 function over(x,y,w,h){var s=0,i,r,a,b;for(i=0;i<txt.length;i++){r=txt[i];if(r.y>y+h||r.y+r.h<y)continue;a=Math.min(x+w,r.x+r.w)-Math.max(x,r.x);b=Math.min(y+h,r.y+r.h)-Math.max(y,r.y);if(a>0&&b>0)s+=a*b*r.k}return s/(U*U)}
 function near(a,b){return txt.filter(function(r){return r.y<b&&r.y+r.h>a})}
 function box(T,x0,y0,x1,y1){for(var i=0;i<T.length;i++){var r=T[i];if(r.x<x1+3&&r.x+r.w>x0-3&&r.y<y1+2&&r.y+r.h>y0-2)return true}return false}
-function hits(x,y,z,T){var u=U0*z;T=T||near(y-4.3*u,y+u);return box(T,x-1.62*u,y-4.1*u,x+1.62*u,y-1.7*u)||box(T,x-1.08*u,y-1.7*u,x+1.08*u,y+.14*u)}   // 레오 몸이 글씨에 닿는지
+function hits(x,y,z,T){var u=U0*z;T=T||near(y-4.3*u,y+u);return box(T,x-1.62*u,y-4.1*u,x+1.62*u,y-1.7*u)||box(T,x-1.62*u,y-1.7*u,x+1.62*u,y+.14*u)}   // 레오 몸이 글씨에 닿는지
 function clear(x0,x1){for(var T=near(Y-4.3*U,Y+U),n=Math.ceil(abs(x1-x0)/10)||1,i=0;i<=n;i++)if(hits(x0+(x1-x0)*i/n,Y,sc,T))return false;return true}
-function measure(){docH=E.scrollHeight;layer.style.height=docH+'px';var nv=D.querySelector('nav'),p=nv&&getComputedStyle(nv).position,mb=D.querySelector('.mobile-bar');navB=nv&&/fixed|sticky/.test(p)?nv.getBoundingClientRect().height:0;navE=nv&&!navB?nv.getBoundingClientRect().bottom+scrollY:0;barH=mb&&getComputedStyle(mb).display!=='none'?mb.offsetHeight:0;xb.style.setProperty('--bb',barH+'px');
+function full(){docH=Math.ceil(D.body.getBoundingClientRect().bottom+scrollY);layer.style.height=docH+'px'}   // 내용의 진짜 끝 : scrollHeight 는 이 층까지 세어서 줄어들 줄 모름 (맨 아래 빈 곳)
+function measure(){full();var nv=D.querySelector('nav'),p=nv&&getComputedStyle(nv).position,mb=D.querySelector('.mobile-bar');navB=nv&&/fixed|sticky/.test(p)?nv.getBoundingClientRect().height:0;navE=nv&&!navB?nv.getBoundingClientRect().bottom+scrollY:0;barH=mb&&getComputedStyle(mb).display!=='none'?mb.offsetHeight:0;xb.style.setProperty('--bb',barH+'px');
  txt=[];var CM=new Map(),clip=function(e){if(!e||e===D.body)return[-1e9,-1e9,1e9,1e9];var q=CM.get(e);if(q)return q;var c=getComputedStyle(e);q=clip(e.parentElement);if(c.visibility!=='visible')q=[0,0,0,0];else if(c.overflowX!=='visible'||c.overflowY!=='visible'){var r=e.getBoundingClientRect();q=[Math.max(q[0],r.left),Math.max(q[1],r.top+scrollY),Math.min(q[2],r.right),Math.min(q[3],r.bottom+scrollY)]}CM.set(e,q);return q},add=function(e,r,k){var q=clip(e),a=Math.max(q[0],r.left),b=Math.max(q[1],r.top+scrollY),c=Math.min(q[2],r.right),d=Math.min(q[3],r.bottom+scrollY);if(c-a>3&&d-b>3)txt.push({x:a,y:b,w:c-a,h:d-b,k:k})};
  var w=D.createTreeWalker(D.body,4,{acceptNode:function(n){return n.data.trim()?1:2}}),n,R=D.createRange(),i,r,pe;while(n=w.nextNode()){pe=n.parentElement;if(!pe||layer.contains(pe)||xb.contains(pe)||nv&&nv.contains(pe)&&navB||/SCRIPT|STYLE|NOSCRIPT/.test(pe.tagName)||!pe.offsetParent)continue;R.selectNodeContents(n);r=R.getClientRects();for(i=0;i<r.length&&i<12;i++)add(pe,r[i],1)}
- var md=D.querySelector('.md-h canvas');if(md&&md.offsetParent)add(D.body,md.getBoundingClientRect(),1);   // 그림으로 그린 제목
+ D.querySelectorAll('.md-h canvas,.ct-tel,.ct-n,.ct dl div,.step-num,.faq-q-mark,.faq-w').forEach(function(md){if(md.offsetParent)add(D.body,md.getBoundingClientRect(),1)});   // 그림으로 그린 제목
  var ml=D.querySelector('.machine-info .model');if(ml&&ml.offsetParent){r=rect(ml);txt.push({x:r.x,y:r.y,w:Math.max(r.w,parseFloat(getComputedStyle(ml).fontSize)*(small?17:19)),h:Math.max(r.h,14),k:1})}   // 한 글자씩 찍히는 글
  var hw2=D.querySelector('.hw-2');if(hw2&&hw2.offsetParent){r=rect(hw2);var fs=parseFloat(getComputedStyle(hw2).fontSize)*10.2,rt=/right|end/.test(getComputedStyle(hw2).textAlign);txt.push({x:rt?r.x+r.w-fs:r.x,y:r.y,w:fs,h:r.h,k:1})}
  D.querySelectorAll('section button,section a,section input,section textarea,.mb input').forEach(function(e){if(!e.offsetParent||e.closest('.w-photo'))return;add(e,e.getBoundingClientRect(),1)});
@@ -5120,7 +5092,8 @@ function measure(){docH=E.scrollHeight;layer.style.height=docH+'px';var nv=D.que
  if(cur&&mode==='on'){if(cur.e){var c=spots.filter(function(s){return s.e===cur.e&&s.k===cur.k})[0];if(c&&c.y!==Y){Y=c.y;put()}if(c){c.n=cur.n;c.lo=cur.lo;cur=c}}if(hits(X,Y,sc))cur.bad=1}}
 var ZS=[1];
 // 고르기 : 글씨에 안 닿는 자리만.  크게 설 수 있고, 말풍선 자리도 있는 곳부터.  틀 위가 없으면 빈 바닥, 그것도 없으면 0 (잠깐 비켜 있음)
-function bub(x,y,z,T){var w=small?200:250,h=small?128:150,u=U0*z,t=Math.max(scrollY+navB,navE)+36,b=scrollY+innerHeight-barH-8,k=kako(),g=xb.getBoundingClientRect(),o=function(l,p){if(l<6||l+w>E.clientWidth-6||p-34<t-36||p+h>b||k&&k.width&&l<k.right+6&&l+w>k.left-6&&p-scrollY-30<k.bottom&&p-scrollY+h>k.top||l+w>g.left-4&&p-scrollY<g.bottom+8&&p-scrollY+h>g.top-8)return false;return!box(T,l,p-32,l+w,p+h)};
+function xr(){var a=xb.getBoundingClientRect(),t=a.top,m=a.bottom;if(a.width)D.querySelectorAll('.vc-tab,.ad-t').forEach(function(e){var r=e.getBoundingClientRect();if(r.width){t=Math.min(t,r.top);m=Math.max(m,r.bottom)}});return{left:a.left,right:a.right,top:t,bottom:m,width:a.width,height:m-t}}   // 오른쪽 단추 묶음
+function bub(x,y,z,T){var w=small?200:250,h=small?128:150,u=U0*z,t=Math.max(scrollY+navB,navE)+36,b=scrollY+innerHeight-barH-8,k=kako(),g=xr(),o=function(l,p){if(l<6||l+w>E.clientWidth-6||p-34<t-36||p+h>b||k&&k.width&&l<k.right+6&&l+w>k.left-6&&p-scrollY-30<k.bottom&&p-scrollY+h>k.top||l+w>g.left-4&&p-scrollY<g.bottom+8&&p-scrollY+h>g.top-8)return false;return!box(T,l,p-32,l+w,p+h)};
  for(var i=-2;i<=2;i++){var p=y-2.4*u-h*.62+i*.45*u;if(o(x+1.05*u+30,p)||o(x-1.05*u-30-w,p))return 1}for(i=-1;i<=1;i++)if(o(x-w/2+i*w*.32,y-4.25*u-h-14))return 1;return 0}
 function pick(h,sd0){h=h||4.15;var a=scrollY,b=a+innerHeight-barH-6,k=where(),T=near(a-60,b+60),best=null,cw=E.clientWidth;
  function put1(s,xs,c){if(!xs.length)return;var o=xs.filter(function(x){return sd(x)!==lastS}),g;if(sd0){xs=o;if(!xs.length)return}else if(small&&lastS&&!o.length)c+=.6;else if(small&&lastS)xs=o;g=xs.filter(function(x){return bub(x,s.y,s.z,T)});if(g.length)xs=g;else c+=1.3;c+=(1-s.z)*3.2+1.1*abs(s.y-a-(b-a)*.62)/(b-a)+s.n*.35;if(!best||c<best[0])best=[c,s,xs]}
@@ -5132,7 +5105,7 @@ function across(){return pick(0,1)}
 function kako(){var k=D.querySelector('.kakao-fixed'),s=k&&getComputedStyle(k);if(!k||s.position!=='fixed'||s.display==='none')return null;return k.getBoundingClientRect()}
 function free(s){var k=kako(),y=s.y-scrollY,u=U0*s.z;if(!k||!k.width||y-4.1*u>k.bottom||y<k.top)return s.xs;return s.xs.filter(function(x){return x+1.65*u<k.left||x-1.65*u>k.right})}
 function low(){var u=U0*ZS[ZS.length-1],y=scrollY+innerHeight-barH-6,q=null,x;for(x=1.66*u;x<E.clientWidth-1.6*u;x+=24){var o=over(x-1.6*u,y-4.1*u,3.2*u,4.1*u);if(!q||o<q[0])q=[o,x]}return{s:where(),e:null,k:'g',y:y,x:q[1],xs:[q[1]],go:[q[1]],n:0,st:1,z:ZS[ZS.length-1]}}   // 암살 · 부활을 눌렀는데 빈자리가 하나도 없을 때만
-function valid(){return cur&&!cur.bad&&Y>scrollY+navB+(scr?1.9:cur.lo||3.1)*U&&Y<scrollY+innerHeight-barH+.25*U}
+function valid(){return cur&&!cur.bad&&X>.6*U&&X<E.clientWidth-.6*U&&Y>scrollY+navB+(scr?1.9:cur.lo||3.1)*U&&Y<scrollY+innerHeight-barH+.25*U}
 // ── 뛰기 · 걷기
 function enter(s){setSc(s.z);if(peek(s))return;hi=hi||hi0;hi0=0;var x=s.go?s.go[0]:s.x,w=E.clientWidth;X=x>w/2?w+1.8*U:-1.8*U;Y=s.y;hop(s)}   // 처음 : 빼꼼, 내다볼 옆자리에 글씨가 있으면 옆에서 폴짝
 function hop(s,first){if(!s){if(first)peekWait();else leave();return}if(first){enter(s);return}cv.style.visibility='';s.n++;hide();L.stop();L.stopWeld=0;s.lo=Math.min(3.1,(s.y-scrollY-navB)/(U0*s.z)-.15);var fx=s.go||free(s),x=fx[Math.floor(Math.random()*Math.min(fx.length,4))];if(x==null)x=s.x;setS(x);var x0=X,y0=Y,top=scrollY-1.2*U,bot=scrollY+innerHeight+4.6*U;if(y0<top)y0=top;if(y0>bot)y0=bot;if(calm){setSc(s.z);X=x;Y=s.y;cur=s;mode='on';put();return}cur=s;mode='jump';var d=Math.hypot(x-x0,s.y-y0);jp={t:0,s0:sc,s1:s.z,x0:x0,y0:y0,x1:x,y1:s.y,d:cl(.62,1.15,.5+d/1700),h:cl(.9*U,2.6*U,.35*abs(x-x0)+1.0*U)};X=x0;Y=y0;put();L.dir=x>x0+20?1:x<x0-20?-1:0;L.base='stand';L.kick('sq',-3.4)}
@@ -5191,7 +5164,7 @@ var bx=0,by=0,ox=0,oy=0;function mouth(){var m=L.mouth();return m&&mode==='on'?[
 function spot(d,w,h){var m=mouth(),t=small?26:36,k=h*.62;return d==='r'?[Math.max(X+.92*U,m[0]+.52*U)+t,m[1]-k]:d==='l'?[Math.min(X-.92*U,m[0]-.52*U)-t-w,m[1]-k]:d==='u'?[X-w*.5,Y-(L.base==='sit'?3.7:4.2)*U-h-14]:[X-w*.5,Y+36]}
 function lim(p,w,h){var t=Math.max(scrollY+navB,navE)+(small?26:36),b=scrollY+innerHeight-barH-8;var x=cl(6,Math.max(6,innerWidth-w-6),p[0]),y=cl(t,Math.max(t,b-h),p[1]),kr=kako();if(kr&&kr.width&&kr.top<innerHeight*.5&&x<kr.right+8&&x+w>kr.left-8&&y-scrollY<kr.bottom+40)y=Math.max(y,scrollY+kr.bottom+40);return[x,y]}
 function setB(w,h){B.style.transform='translate3d('+bx.toFixed(1)+'px,'+by.toFixed(1)+'px,0)';var m=mouth();if(side==='u'||side==='d')B.style.setProperty('--tx',cl(30,w-30,X-bx)+'px');else B.style.setProperty('--ty',cl(small?30:40,h-(small?26:34),m[1]-by)+'px')}
-function place(){var w=B.offsetWidth,h=B.offsetHeight,kr=kako(),g=xb.getBoundingClientRect(),best=null,T=near(scrollY-60,scrollY+innerHeight+60);['r','l','u','d'].forEach(function(d,i){[0,-.35,.35,-.7,.7,-1.1,1.1,1.5].forEach(function(o){var p=spot(d,w,h),q;p[i<2?1:0]+=o*(i<2?U:w*.36);if(i>1&&abs(o)>1.1)return;q=lim(p,w,h);if(abs(q[0]-p[0])>(i<2?2:w*.3)||abs(q[1]-p[1])>(i<2?.8*U:4))return;if(i<2&&abs(q[1]+h*.62-mouth()[1])>1.5*U)return;
+function place(){var w=B.offsetWidth,h=B.offsetHeight,kr=kako(),g=xr(),best=null,T=near(scrollY-60,scrollY+innerHeight+60);['r','l','u','d'].forEach(function(d,i){[0,-.35,.35,-.7,.7,-1.1,1.1,1.5].forEach(function(o){var p=spot(d,w,h),q;p[i<2?1:0]+=o*(i<2?U:w*.36);if(i>1&&abs(o)>1.1)return;q=lim(p,w,h);if(abs(q[0]-p[0])>(i<2?2:w*.3)||abs(q[1]-p[1])>(i<2?.8*U:4))return;if(i<2&&abs(q[1]+h*.62-mouth()[1])>1.5*U)return;
   if(box(T,q[0]-2,q[1]-(small?26:36),q[0]+w+2,q[1]+h+(i===2?16:0)))return;if(kr&&kr.width&&q[0]<kr.right&&q[0]+w>kr.left&&q[1]-scrollY-30<kr.bottom&&q[1]-scrollY+h>kr.top)return;if(q[0]+w>g.left-2&&q[1]-scrollY<g.bottom+4&&q[1]-scrollY+h>g.top-4)return;
   var c=[0,.12,1.6,2.6][i]+abs(o)*.8;if(!best||c<best[0])best=[c,d,q]})});
  if(!best)return false;side=best[1];bx=best[2][0];by=best[2][1];ox=bx-X;oy=by-Y;B.className='leo-b '+side+(B.classList.contains('on')?' on':'');setB(w,h);if(JOB[L.base]&&(side==='r'||side==='l'))wd=side==='r'?-1:1;return true}
@@ -5248,7 +5221,7 @@ function turn(dt){if(x0!=null&&mv)return;if(spinV!=null){L.face+=spinV*dt;spinA+
 // ── 돌리기
 var lt=0;function loop(t){requestAnimationFrame(loop);var dt=Math.min(.05,(t-lt)/1000);lt=t;if(mode==='off'||mode==='wait'||mode==='away'||D.hidden)return;if(mode==='in'){peekTick(dt);return}move(dt);turn(dt);var vis=Y>scrollY-60&&Y-4.6*U<scrollY+innerHeight;if(!vis&&mode==='on')return;
  if(pm){var r=cv.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+foot-2.5*U;L.look=[(pm[0]-cx)/Math.max(260,innerWidth*.40)*46,(pm[1]-cy)/Math.max(260,innerHeight*.5)*16]}else L.look=null;L.tick(dt);follow(dt);if(calm){mode='off'}}
-var ro=0;function relay(){clearTimeout(ro);ro=setTimeout(function(){size();measure();put()},260)}
+var ro=0;function relay(){full();clearTimeout(ro);ro=setTimeout(function(){size();measure();put()},260)}
 function begin(){size();measure();born=1;(function w(){if(/leo-(boot|wait)/.test(E.className)){setTimeout(w,200);return}setTimeout(function(){measure();layer.classList.add('ok');var again=store(localStorage,'leoSeen'),h=hr()[1];store(localStorage,'leoSeen','1');
   hi=function(){said.hi=1;secK=where();say(again?['다시 찾아 주셔서 감사합니다! 저 레오, 기억하시나요?','wave']:[(h>=5&&h<11?'좋은 아침입니다! ':'안녕하세요! ')+'저는 레오입니다.','wave']);talkT=endT+900;if(!again)bag=[['저를 눌러 보세요. 머리, 코, 배, 손, 발 모두 다릅니다.','clap']]};
   if(dead){hi=0;said.hi=1;angel()}else hop(choose(),1);lt=now();requestAnimationFrame(loop);setInterval(brain,120);if(window.ResizeObserver)new ResizeObserver(relay).observe(D.body);addEventListener('resize',relay)},350)})()}
