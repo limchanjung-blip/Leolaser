@@ -3184,7 +3184,8 @@ function LEO_GATE(el){
   return G}
 
 /* 들어가는 지문 화면 : 진동이 되는 휴대폰에서만 (PC · 아이폰은 바로 시작) */
-if('LEO_GQ' in window?window.LEO_GQ:navigator.vibrate&&matchMedia('(pointer:coarse)').matches)window.LEO_GATE=LEO_GATE})();
+window.LEO_IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;   /* 아이폰 · 아이패드 : 지문 화면도 진동도 없음 */
+if('LEO_GQ' in window?window.LEO_GQ:!window.LEO_IOS&&navigator.vibrate&&matchMedia('(pointer:coarse)').matches)window.LEO_GATE=LEO_GATE})();
 /* 시작 화면 켜기 : 진짜 페이지 위에 캔버스를 얹고, 다 열리면 스스로 사라짐 */
 (function(){
   var el=document.getElementById('leoBoot'); if(!el) return;
@@ -3192,7 +3193,7 @@ if('LEO_GQ' in window?window.LEO_GQ:navigator.vibrate&&matchMedia('(pointer:coar
   var c=el.querySelector('canvas'),x=c.getContext('2d'),root=document.documentElement,img=new Image(),A,t=-1,last=0,w=0,opened=0,run=1;
   var EV=['pointerdown','keydown','keyup','keypress','wheel','touchmove'];
   // 진동 (안드로이드 휴대폰만) : 브라우저가 손을 한 번 댄 뒤에만 허락 → 애니메이션은 늘 저절로 시작 (누르기를 기다리게 하지 말 것 = 사용자), 도중에 손이 닿으면 그때부터 떨림.  아이폰은 웹 진동이 없음
-  var GT=null,VB=!!navigator.vibrate&&(window.LEO_VB||matchMedia('(pointer:coarse)').matches),tch=0,vn=-1,VE=[],tip=null;
+  var GT=null,VB=!!navigator.vibrate&&!window.LEO_IOS&&(window.LEO_VB||matchMedia('(pointer:coarse)').matches),tch=0,vn=-1,VE=[],tip=null;
   var dung=0;
   function touched(){if(VB&&GT&&GT.hit&&!GT.done&&!dung)try{dung=navigator.vibrate(140)}catch(_){}   // 지문에서 손을 떼는 순간 '둥'
     if(tch)return;tch=1;vn=-1;if(tip)tip.style.opacity=0}
