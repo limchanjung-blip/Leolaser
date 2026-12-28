@@ -7,6 +7,7 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  try{if(location.hash==='#owner')localStorage.setItem('leo_owner','1');if(localStorage.getItem('leo_owner')==='1')window['ga-disable-G-0WKVBHEM3P']=true}catch(e){}   // 사장님 기기는 안 셈
   gtag('js', new Date());
   gtag('config', 'G-0WKVBHEM3P');
 </script>
@@ -3582,7 +3583,7 @@ if(v){set();var t=0;addEventListener('resize',function(){if(innerWidth!==w){clea
 <section id="gallery" class="services">
   <div class="section-head">
     <span class="section-num">// 04</span>
-    <h2 class="section-title">GALLERY <span style="font-size:0.5em;opacity:0.7;">합판 MDF 커팅 작업 사례</span></h2>
+    <h2 class="section-title">GALLERY <span style="font-size:0.5em;opacity:0.7;">합판 MDF 레이저 커팅 작업 사례</span></h2>
   </div>
   <!-- 갤러리 전체를 크게 (사진 목록은 plus.js 가 갤러리에서 가져옴) -->
   <div class="wk" id="wk">
@@ -3624,7 +3625,7 @@ if(v){set();var t=0;addEventListener('resize',function(){if(innerWidth!==w){clea
       <i class="wdB" aria-hidden="true" style="--c:66% 78%"></i><div class="step-num">03</div>
       <div class="step-title">CUT &amp; BUILD</div>
       <div class="step-ko">레이저 커팅 · 제작</div>
-      <p class="step-desc">2kW 레이저로 도면 그대로 커팅합니다. 제작까지 맡기시면 목수가 직접 조립합니다.</p>
+      <p class="step-desc">2kW 장비로 도면 그대로 레이저 커팅합니다. 제작까지 맡기시면 목수가 직접 조립합니다.</p>
     </div>
     <div class="step">
       <i class="wdB" aria-hidden="true" style="--c:100.4% 20%"></i><div class="step-num">04</div>
@@ -3726,7 +3727,7 @@ if(v){set();var t=0;addEventListener('resize',function(){if(innerWidth!==w){clea
     <span class="section-title-ko">— 문의하기</span>
   </div>
   <div class="pn pn-2 ct">
-<div class="pn-l"><h3>합판·MDF 커팅이<br><span>필요하신가요?</span></h3>
+<div class="pn-l"><h3>합판·MDF <span style="all:unset;white-space:nowrap">레이저 커팅이</span><br><span>필요하신가요?</span></h3>
 <p class="contact-text">도면이 준비되어 있다면 바로 견적이 가능합니다.<br>아이디어 단계라도 편하게 연락 주세요.<br>1시간 내에 정확한 견적을 회신드립니다.</p>
 <dl><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.500V9.800L12 4l8 5.800v10.700zM9.500 20.500v-6h5v6"/></svg><dt>상호</dt><dd>레오</dd></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.5-4 3.500-6 7.500-6s7 2 7.500 6"/></svg><dt>대표</dt><dd>최윤도</dd></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5.300l3.400 2"/></svg><dt>시간</dt><dd>평일 08:00 – 17:00</dd></div><div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.500s7-6.400 7-11.700a7 7 0 0 0-14 0c0 5.300 7 11.700 7 11.700z"/><circle cx="12" cy="9.800" r="2.600"/></svg><dt>주소</dt><dd>경기도 파주시 광탄면<br>장지산로 368번길 69-69</dd></div></dl></div>
 <div class="pn-r"><a class="ct-tel" href="tel:010-5005-0860"><span><i>전화</i><b>010-5005-0860</b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16.400v2.700a1.800 1.800 0 0 1-2 1.800 17.800 17.800 0 0 1-7.700-2.700 17.500 17.500 0 0 1-5.400-5.400A17.800 17.800 0 0 1 3.100 5 1.800 1.800 0 0 1 4.900 3h2.700a1.800 1.800 0 0 1 1.800 1.500c.1.900.3 1.700.6 2.500a1.800 1.800 0 0 1-.4 1.900L8.500 10a14.400 14.400 0 0 0 5.400 5.400l1.100-1.100a1.800 1.800 0 0 1 1.900-.4c.8.300 1.600.5 2.500.6a1.800 1.800 0 0 1 1.600 1.900z"/></svg></a>
@@ -4940,7 +4941,7 @@ return{
   // ── 로그인
   var bk=q('#adBack'),bx=q('#adBox'),pw=q('#adPw'),am=q('#adMsg'),go=bx.querySelector('.ad-go'),nt=q('#adBar span'),nT=0,last=null,LG=window.leoLogin;
   function note(s,k){nt.textContent=s;clearTimeout(nT);nT=k?1:setTimeout(function(){nT=0;nt.textContent=base()},6000)}
-  function set(o){H.toggle('leo-admin',o);if(o&&window.leoFoldPut)leoFoldPut(100);if(!o){close_();M=copy(SV.M);CUT=copy(SV.C);BG=copy(SV.B);NEW={};UP={};J={};again=false;leoVer++;S.forEach(show);if(window.leoWk)leoWk();PW=''}face()}
+  function set(o){H.toggle('leo-admin',o);if(o)try{localStorage.setItem('leo_owner','1')}catch(_){}if(o&&window.leoFoldPut)leoFoldPut(100);if(!o){close_();M=copy(SV.M);CUT=copy(SV.C);BG=copy(SV.B);NEW={};UP={};J={};again=false;leoVer++;S.forEach(show);if(window.leoWk)leoWk();PW=''}face()}
   function out_(){if(busy)return;if(!left()){set(false);return}askBox('저장하지 않은 것이 있습니다',Object.keys(J).length?'배경을 지우는 중인 사진도 있습니다. 저장하지 않고 나가면 바꾼 것이 사라집니다.':'저장하지 않고 나가면 바꾼 것이 사라집니다.','',[['계속하기',''],['버리고 나가기','no'],['저장하고 나가기','ok','ad-go']]).then(function(v){if(v==='no')set(false);else if(v==='ok')save().then(function(k){if(k&&!Object.keys(J).length)set(false)})})}
   function go2(e){if(e)scrollTo({top:e.getBoundingClientRect().top+scrollY-110,behavior:'smooth'})}
   function login(){if(H.contains('leo-admin')){out_();return}last=D.activeElement;pw.value='';am.textContent='';am.className='';bk.classList.add('on');LG.open();pw.focus()}
