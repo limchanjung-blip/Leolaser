@@ -3099,11 +3099,9 @@ const XS=[],RX=[];for(let i=-300;i<=1300;i++)RX.push(at(i*.004).x);for(let i=0;i
     if(t>TD0&&q<.2){c.save();c.globalAlpha=1-q/.2;smoke(c,t,TD0,TD1,pd,U,1.35);sparks(c,t,TD0,TD1,3000,pd,U,1.4);c.restore()}
     if(FXN&&t>TD1){c.save();c.globalCompositeOperation='lighter';const n0=Math.max(0,Math.ceil((t-1.5-TD1)*190)),n1=Math.floor((Math.min(t,END-.9)-TD1)*190);for(let n=n0;n<=n1;n++){const tb=TD1+n/190,d=t-tb,lf=.55+.9*hs(n,1);if(d<0||d>lf)continue;const b=sg(tb,TD1-.02,END-.10),y0=((FXN===4?V.w1*(.10+.62*Math.max(1,H/W*.9))*b*b*(1.25-.25*b):front(tb))+8*hs(n,2))*(hs(n,3)>.5?1:-1),x=(hs(n,4)*2-1)*DW,p=V.P(x+Math.sin(d*5+n)*2.2,C0+M*x+y0+d*9,d*(16+44*hs(n,5))),k=d/lf,r=(1.0+1.9*hs(n,6)**3)*U*(1-k*.6);c.globalAlpha=(1-k)*(.55+.45*Math.sin(t*30+n));c.fillStyle=k<.3?'#ffd9a0':k<.65?'#ff9a3c':'#e0481a';c.beginPath();c.arc(p[0],p[1],r,0,7);c.fill()}c.restore()}
     if(dia){const p=V.P(hx,hy);flare(c,p[0],p[1],21*U*(.85+.3*fl),fl,1.4)}}
-  // 휴대폰 진동 [때, ms] : 뚫을 때 툭 · 따내는 동안 드르르 · 사선은 쭉 이어서 · 갈라질 때 쿵 · 타들어갈 때 타닥타닥.  짧으면 모터가 못 따라와 안 느껴짐 → 한 번에 24ms 이상, 겹치지 않게
-  const vib=[],vp=(t,d)=>{const e=vib[vib.length-1];if(e&&t<e[0]+e[1]/1000+.018)return;vib.push([t,d])};
-  for(const o of CT){vp(o.t0-.05,48);for(let i=o.t0+.02;i<o.t1-.03;i+=.058)vp(i,30)}
-  vp(TD0,Math.round((TD1-TD0-.03)*1000));vp(TD1,230);
-  if(FXN)for(let i=0,b=TD1+.28;b<TD1+1.75;i++){vp(b,Math.round(mix(46,24,sg(b,TD1,TD1+1.75))+16*hs(i,2)));b+=.075+.085*hs(i,5)+.05*sg(b,TD1+.8,TD1+1.75)}
+  // 휴대폰 진동 [때, ms] : 글자는 가볍게 톡톡 → 잠깐 고요 → 사선 커팅부터 갈라질 때까지 끊김 없이 강하게 한 줄 → 딱 끝 (뒤에 잔떨림 없음)
+  const vib=[];for(const o of CT){vib.push([o.t0-.05,40]);for(let i=o.t0+.05;i<o.t1-.06;i+=.075)vib.push([i,22])}
+  vib.push([TD0,Math.round((TD1-TD0+.24)*1000)]);
   return{dur:END,open:TO,lift:TC,vib,draw,CT,at,cam}}
 /* 시작 화면 켜기 : 진짜 페이지 위에 캔버스를 얹고, 다 열리면 스스로 사라짐 */
 (function(){
@@ -3111,13 +3109,15 @@ const XS=[],RX=[];for(let i=-300;i<=1300;i++)RX.push(at(i*.004).x);for(let i=0;i
   if(location.hash.length>1||matchMedia('(prefers-reduced-motion: reduce)').matches){el.remove();return}
   var c=el.querySelector('canvas'),x=c.getContext('2d'),root=document.documentElement,img=new Image(),A,t=-1,last=0,w=0,opened=0,run=1;
   var EV=['pointerdown','keydown','keyup','keypress','wheel','touchmove'];
-  // 진동 (안드로이드 휴대폰만) : 브라우저가 손을 한 번 댄 뒤에만 허락 → 불 켜진 판에서 톡 누르기를 기다렸다가 시작 (3초 안 누르면 그냥 시작, 도중에 눌러도 그때부터 떨림).  아이폰은 웹 진동이 없음
-  var VB=!!navigator.vibrate&&matchMedia('(pointer:coarse)').matches,tch=0,vn=-1,VE=[],tip=null,w8=0;
+  // 진동 (안드로이드 휴대폰만) : 브라우저가 손을 한 번 댄 뒤에만 허락 → 애니메이션은 늘 저절로 시작 (누르기를 기다리게 하지 말 것 = 사용자), 도중에 손이 닿으면 그때부터 떨림.  아이폰은 웹 진동이 없음
+  var VB=!!navigator.vibrate&&matchMedia('(pointer:coarse)').matches,tch=0,vn=-1,VE=[],tip=null;
   function touched(){if(tch)return;tch=1;vn=-1;if(tip)tip.style.opacity=0}
   function plan(){VE=A.vib.slice().sort(function(p,q){return p[0]-q[0]})}
-  function buzz(t){if(!VB||!tch||t<vn)return;vn=t+.5;var P=[],c=t;VE.forEach(function(e){var a=Math.max(e[0],t),z=e[0]+e[1]/1000;if(z<t+.012||e[0]>t+.8)return;var g=Math.max(0,Math.round((a-c)*1000)),d=Math.round((z-a)*1000);if(!P.length)P.push(0,g,d);else P.push(g,d);c=z});if(P.length)try{navigator.vibrate(P)}catch(_){}}   // 떨리는 도중에 이어 보내도 끊기지 않게 남은 만큼 다시
+  function buzz(t){if(!VB||!tch||t<vn)return;vn=t+.5;var P=[],c=t,L=0;VE.forEach(function(e){if(L)return;var a=Math.max(e[0],t),z=e[0]+e[1]/1000;if(z<t+.012||e[0]>t+.8)return;
+    if(e[1]>400){if(a>t+.02){vn=Math.min(vn,e[0]);L=1;return}P=[];c=t;vn=z;L=1}   // 사선 : 그 순간에 딱 한 번만 보냄 (이어 보내지 않아 끊기지 않음)
+    var g=Math.max(0,Math.round((a-c)*1000)),d=Math.round((z-a)*1000);if(!P.length)P.push(0,g,d);else P.push(g,d);c=z});if(P.length)try{navigator.vibrate(P)}catch(_){}}
   if(VB){['pointerup','touchend'].forEach(function(e){addEventListener(e,touched,{capture:true,passive:true})});if(navigator.userActivation&&navigator.userActivation.hasBeenActive)tch=1;
-    if(!tch){tip=document.createElement('div');tip.className='lb-tip';tip.innerHTML='화면을 누르면 시작합니다';el.appendChild(tip)}}
+    if(!tch){tip=document.createElement('div');tip.className='lb-tip';tip.innerHTML='화면을 톡 눌러 보세요';el.appendChild(tip)}}
   root.classList.add('leo-boot','leo-wait');EV.forEach(function(e){addEventListener(e,hold,{capture:true,passive:false})});
   var q=1,fr=[];
   function size(){var W=innerWidth,H=innerHeight,d=Math.min(devicePixelRatio||1,2,Math.sqrt(2.3e6/(W*H)))*q;c.width=Math.round(W*d);c.height=Math.round(H*d)}
@@ -3135,7 +3135,7 @@ const XS=[],RX=[];for(let i=-300;i<=1300;i++)RX.push(at(i*.004).x);for(let i=0;i
     if(w===2)ready();   // 판 뒤의 홈페이지를 시작 전에 미리 그려 둠 (사선 커팅 직전에 멈칫하던 것 없앰)
     if(w<=10){A.draw(x,c.width,c.height,A.dur*Math.min(.985,w/10));w++;if(w>10){c.style.opacity=1;t=0;last=0;A.draw(x,c.width,c.height,0)}return}   // 안 보이게 한 번씩 그려 멈칫 없앰
     if(last){fr.push(n-last);if(fr.length===14){var a=fr.slice().sort(function(a,b){return a-b})[7];fr=[];if(a>24&&q>.5){q*=.75;size()}}}   // 느린 휴대폰은 해상도만 살짝 낮춰 부드럽게
-    if(last)t+=Math.min(.045,(n-last)/1000);if(VB&&!tch&&t>.42&&w8<3){w8+=last?Math.min(.1,(n-last)/1000):0;t=.42;if(w8>=3)tip.textContent='화면을 톡 눌러 보세요'}last=n;if(window.__bootLog)__bootLog.push([t,n]);
+    if(last)t+=Math.min(.045,(n-last)/1000);last=n;if(window.__bootLog)__bootLog.push([t,n]);
     buzz(t);if(tip&&!tch)tip.style.opacity=t<.15||t>A.lift-.3?0:1;if(t>=A.lift&&!opened){opened=1;el.style.background='none'}if(t>=A.open&&IN.length){IN.forEach(function(a){a.play()});IN=[]}
     if(t>=A.dur){end();return}
     A.draw(x,c.width,c.height,t)}
