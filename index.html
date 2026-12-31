@@ -3807,6 +3807,7 @@ LeoFilm(document.getElementById('fmP'));
       </a>
     </div>
   </div>
+  <p class="pv" style="margin:34px auto 0;max-width:640px;text-align:center;font-size:.82rem;line-height:1.7;color:var(--ink-dim);word-break:keep-all;text-wrap:balance">방문 기록(들어온 곳, 대략의 지역, 기기 종류, 본 화면)은 30일 동안만 보관합니다. 이름과 연락처는 모으지 않습니다.</p>
 </section>
 
 
@@ -5725,18 +5726,44 @@ window.leoMascot={src:SRC,peek:function(){return IN},L:L,say:say,hop:function(i)
 function go(){L.load(SRC).then(begin).catch(function(){layer.remove()})}if(D.readyState==='complete')setTimeout(go,60);else addEventListener('load',function(){setTimeout(go,60)});
 })();
 </script><script>window.LEO_NT='https://alarm.leolaser.workers.dev/a/n';
-/* 손님 방문 알림 : 5초 넘게 본 손님만, 하루 한 번.  카톡 · 전화 단추를 누르면 따로 한 번 더.  개인정보는 안 보냄 (어디서 왔는지 · 기기만)
-   사장님 표시는 방문 수와 같은 것 하나(leo_owner) : #me · #owner · 관리자 로그인. 다른 앱으로 열어도 서버가 사장님 인터넷이면 뺌 (leoMe) */
+/* 손님 방문 알림 : 5초 넘게 본 손님만, 하루 한 번.  카톡 · 전화 단추를 누르면 따로 한 번 더.  나갈 때 머문 시간 · 본 칸을 한 번 더 보냄
+   이름 · 연락처 · 주소는 안 보냄.  사장님 표시는 방문 수와 같은 것 하나(leo_owner) : #me · #owner · 관리자 로그인. 다른 앱으로 열어도 서버가 사장님 인터넷이면 뺌 (leoMe) */
 (function(){
-  var U=window.LEO_NT;if(!U)return;var L;try{L=localStorage;L.setItem('nt_t','1')}catch(e){L={getItem:function(){return null},setItem:function(){}}}
+  var U=window.LEO_NT;if(!U)return;var D=document,L;try{L=localStorage;L.setItem('nt_t','1')}catch(e){L={getItem:function(){return null},setItem:function(){}}}
   function own(){return L.getItem('nt_me')||L.getItem('leo_owner')==='1'}var A=navigator.userAgent;
   if((own()&&!window.LEO_NTT)||(navigator.webdriver&&!window.LEO_NTT)||/bot|crawl|spider|slurp|preview|lighthouse|headless/i.test(A)&&!window.LEO_NTT)return;
-  var h='';try{h=new URL(document.referrer).hostname}catch(e){}
+  var h='';try{h=new URL(D.referrer).hostname}catch(e){}
   var f=/KAKAOTALK/i.test(A)||/kakao/.test(h)?'kakao':/instagram/i.test(A+h)?'insta':/naver/i.test(h)||/NAVER\(inapp/i.test(A)?'naver':/google\./.test(h)?'google':/daum/.test(h)?'daum':!h||h===location.hostname?'direct':'etc',m=/Mobi|Android|iPhone|iPad/i.test(A)?'m':'p';
-  function send(k){if(own()&&!window.LEO_NTT)return;(window.leoMe||Promise.resolve(false)).then(function(m){if(!m)post(k)})}
-  function post(k){var b=JSON.stringify({k:k,f:f,m:m});try{fetch(U,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:b}).catch(function(){})}catch(e){}}
-  var day=new Date().toDateString(),sec=0,was=Date.now(),T=setInterval(function(){var n=Date.now(),d=n-was;was=n;if(document.visibilityState!=='visible')return;sec+=Math.min(d,3e3);if(sec<5e3)return;clearInterval(T);if(!window.LEO_NTT&&L.getItem('nt_d')===day)return;L.setItem('nt_d',day);send('visit')},1000);
-  var last={};document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="tel:"],a[href*="pf.kakao.com"]');if(!a)return;var k=/^tel:/.test(a.getAttribute('href'))?'tel':'talk',n=Date.now();if(n-(last[k]||0)<(window.LEO_NTT?3e3:6e5))return;last[k]=n;send(k)},true);
+  var B=/KAKAOTALK/i.test(A)?'kakao':/NAVER\(inapp/i.test(A)?'naver':/Instagram/i.test(A)?'insta':/FBA[NV]/.test(A)?'fb':/DaumApps/i.test(A)?'daum':/Whale\//.test(A)?'whale':/SamsungBrowser/.test(A)?'samsung':/Edg/.test(A)?'edge':/Firefox|FxiOS/.test(A)?'firefox':/Chrome|CriOS/.test(A)?'chrome':/Safari/.test(A)?'safari':'etc';
+  function kind(x){return/iPhone/.test(A)?'iphone':/iPad/.test(A)||/Macintosh/.test(A)&&navigator.maxTouchPoints>1?'ipad':/SM-[TX]\d/.test(x)?'tab':/SM-|SHV-|SamsungBrowser/i.test(x)?'galaxy':/Android/.test(A)?(/LM-|LG-/.test(x)?'lg':'and'):/Windows/.test(A)?'win':/Macintosh/.test(A)?'mac':'etc'}
+  var K=kind(A),G=navigator.userAgentData;if(G&&G.getHighEntropyValues)G.getHighEntropyValues(['model']).then(function(v){if(v&&v.model)K=kind(A+' '+v.model)}).catch(function(){});
+  function get(k){try{return JSON.parse(L.getItem(k))}catch(e){return null}}
+  var now=Date.now(),day=new Date().toDateString(),S=get('nt_s');   // 오늘 이 기기의 기록 하나 (같은 날 다시 오면 이어서)
+  if(!S||S.day!==day)S={day:day,i:'',s:0,w:[],g:[],fv:0,r:1,v:1,p:-1,e:now};else if(now-S.e>6e5)S.r++;
+  function save(){S.e=Date.now();L.setItem('nt_s',JSON.stringify(S))}
+  function begin(){if(S.i)return;var a=new Uint8Array(8),H=get('nt_h'),o=L.getItem('nt_d');(window.crypto||{}).getRandomValues?crypto.getRandomValues(a):0;S.i=Array.prototype.map.call(a,function(x){return('0'+x.toString(16)).slice(-2)}).join('');if(!H&&o&&o!==day)H={n:1,t:Date.parse(o)};if(H){S.v=H.n+1;S.p=Math.max(0,Math.round((new Date(day)-new Date(new Date(H.t).toDateString()))/864e5))}L.setItem('nt_h',JSON.stringify({n:S.v,t:Date.now()}));save()}
+  function see(x){if(S.w.indexOf(x)<0)S.w.push(x)}
+  function pack(l){var w=S.w.slice();if(S.g.length)w=w.map(function(x){return x==='gallery'?'gallery:'+S.g.length:x});if(S.fv)w.push('film:'+S.fv);return{i:S.i,f:f,m:m,d:K,b:B,v:S.v,p:S.p,r:S.r,s:Math.round(S.s),w:w,l:l?1:0}}
+  function post(u,o){try{fetch(u,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(o)}).catch(function(){})}catch(e){}}
+  function ok(g){if(own()&&!window.LEO_NTT)return;(window.leoMe||Promise.resolve(false)).then(function(m){if(!m)g()})}
+  var on=false,sent='',cnt=0;
+  function send(k){begin();ok(function(){on=true;var o=pack(0);sent='';o.k=k;post(U,o)})}
+  function more(l){if(!on||cnt>20||own()&&!window.LEO_NTT)return;var o=pack(l),j=JSON.stringify(o);if(j===sent)return;sent=j;cnt++;save();post(U.replace(/n$/,'u'),o)}
+  if(S.i&&L.getItem('nt_d')===day)ok(function(){on=true});
+  // 1초마다 : 보고 있는 동안만 셈 (1분 넘게 손을 안 대면 멈춤), 화면 가운데 있는 칸을 2초 넘게 보면 '본 것'
+  var was=now,use=now,sec=0,c={},V=null,N=[];['pointerdown','pointermove','scroll','keydown','touchstart','wheel'].forEach(function(e){addEventListener(e,function(){use=Date.now()},{passive:true,capture:true})});
+  function boot(){return D.documentElement.classList.contains('leo-boot')||!!D.querySelector('.lw')}
+  setInterval(function(){
+    var n=Date.now(),d=Math.min(n-was,3e3);was=n;if(D.visibilityState!=='visible')return;sec+=d;
+    V=V||D.querySelector('#fm video');var play=V&&!V.paused&&!V.ended;if(play||n-use<6e4)S.s+=d/1e3;
+    if(play&&V.duration){var q=0,P=V.played;for(var a=0;a<P.length;a++)q+=P.end(a)-P.start(a);S.fv=Math.max(S.fv,Math.min(100,Math.round(q/V.duration*100)))}
+    if(!boot()&&!play){var y=innerHeight/2;['ask','map','made','team','about','services','gallery','process','faq','contact'].some(function(k){var e=D.getElementById(k);if(!e)return;var r=e.getBoundingClientRect();if(r.top>y||r.bottom<y)return;c[k]=(c[k]||0)+d;if(c[k]>1900)see(k);if(k==='gallery'&&c[k]>1900){var t=D.querySelector('.wk-n');t=t&&parseInt(t.textContent,10);if(t&&S.g.indexOf(t)<0)S.g.push(t)}return true})}
+    if(sec>=5e3&&L.getItem('nt_d')!==day&&!S.o||window.LEO_NTT&&sec>=5e3&&!S.o){S.o=1;begin();L.setItem('nt_d',day);send('visit')}
+    [30,90,240].forEach(function(x){if(S.s>=x&&S.s<x+1.5&&!c['t'+x]){c['t'+x]=1;more(0)}});if(Math.round(S.s)%5===0&&S.i)save()
+  },1000);
+  D.addEventListener('ended',function(e){if(e.target===V)S.fv=Math.max(S.fv,Math.min(100,S.fv+3))},true);
+  D.addEventListener('visibilitychange',function(){if(D.visibilityState==='hidden')more(1)});addEventListener('pagehide',function(){more(1)});
+  var last={};D.addEventListener('click',function(e){var t=e.target.closest?e.target:null;if(!t)return;if(t.closest('.map-btn'))see('navi');if(t.closest('#ask .pick'))see('pick');var a=t.closest('a[href^="tel:"],a[href*="pf.kakao.com"]');if(!a)return;var k=/^tel:/.test(a.getAttribute('href'))?'tel':'talk',n=Date.now();see(k);if(n-(last[k]||0)<(window.LEO_NTT?3e3:6e5))return;last[k]=n;send(k)},true);
 })();
 </script></body>
 </html>
