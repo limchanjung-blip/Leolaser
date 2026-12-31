@@ -1994,7 +1994,7 @@
     /* 일반 마우스 커서 숨김 → 레이저 포인터만 보이게 */
     html.laser-on, html.laser-on * { cursor: none !important; }
     /* 단, 입력창에서는 텍스트 커서 유지 (입력 편의) */
-    html.laser-on input, html.laser-on textarea, html.laser-on select { cursor: text !important; }
+    html.laser-on input:not([type=range]), html.laser-on textarea, html.laser-on select { cursor: text !important; }
     /* 레이저 조준점 */
     .laser-cursor {
       position: fixed;
@@ -3502,7 +3502,7 @@ html.fm-fs{overflow:hidden}html.fm-fs .laser-cursor{display:none}.film.FF{positi
 <script>
 // 홍보 영상 재생기 : LeoFilm(판) — 판 안의 .fm(영상) · .fb(바). 모양은 bars.css 의 .d1 ~ .d5
 function LeoFilm(P){var D=document,q=function(s){return P.querySelector(s)},m=q('.fm'),v=q('video'),c=P.classList,E=D.documentElement.classList,DUR=27.5,
-S=q('.fs'),R=S.querySelector('input'),T=q('.fs-t'),TI=T.querySelector('i'),tm=P.querySelectorAll('time'),V=q('.fv'),VR=V.querySelector('input'),drag=0,was=0,want=null,last=1,raf=0,idle=0;
+S=q('.fs'),R=S.querySelector('input'),T=q('.fs-t'),TI=T.querySelector('i'),tm=P.querySelectorAll('time'),V=q('.fv'),VR=V.querySelector('input'),drag=0,was=0,want=null,last=.5,raf=0,idle=0;
 function dur(){return v.duration||DUR}function mmss(t){t=Math.max(0,t+.02);return Math.floor(t/60)+':'+('0'+Math.floor(t%60)).slice(-2)}function full(){return c.contains('FS')}
 function load(){if(!v.src){v.src=v.dataset.src;v.preload='auto';v.load()}}
 function play(){load();D.querySelectorAll('.film video').forEach(function(o){if(o!==v)o.pause()});var r=v.play();if(r)r.catch(function(){c.remove('on');E.remove('fm-on')})}
@@ -3518,7 +3518,7 @@ R.addEventListener('pointerdown',function(e){drag=1;was=!v.paused;S.classList.ad
 function end(e){if(!drag)return;drag=0;S.classList.remove('dr');if(e.pointerType!=='mouse'||!S.matches(':hover'))T.classList.remove('on');if(!v.seeking)want=null;if(was)play();else if(v.paused)E.remove('fm-on');was=0}addEventListener('pointerup',end);addEventListener('pointercancel',end);
 function vol(){var n=v.muted?0:v.volume;V.dataset.l=n?1:0;V.style.setProperty('--w1',n?Math.min(1,.3+n*2.4).toFixed(2):0);V.style.setProperty('--w2',n?Math.max(.14,Math.min(1,(n-.3)*1.9)).toFixed(2):0);VR.parentNode.style.setProperty('--x',(n*100).toFixed(1));VR.value=n;VR.setAttribute('aria-valuetext',Math.round(n*100)+'%')}
 function setV(n){n=Math.max(0,Math.min(1,n));if(n>.005){v.volume=last=n;v.muted=false}else v.muted=true;vol()}
-v.volume=.5;if(v.volume>.9)V.classList.add('no');v.volume=1;   // 아이폰은 옆 단추로만 소리 크기가 바뀜 → 끄고 켜기만
+v.volume=.5;if(v.volume>.9)V.classList.add('no');   // 아이폰은 옆 단추로만 소리 크기가 바뀜 → 끄고 켜기만
 VR.addEventListener('input',function(){setV(+VR.value)});V.querySelector('button').onclick=function(){if(v.muted){v.muted=false;v.volume=last||1}else v.muted=true;vol()};
 V.addEventListener('wheel',function(e){if(V.classList.contains('no'))return;e.preventDefault();setV((v.muted?0:v.volume)+(e.deltaY<0?.08:-.08))},{passive:false});v.onvolumechange=vol;vol();
 q('.fm-p').onclick=play;q('.fb-p').onclick=v.onclick=tog;
@@ -4170,7 +4170,7 @@ function LEO_MACH(DESIGNS,build,paths,dot,old){
         down = false;
       });
 
-      document.querySelectorAll('input, textarea, select').forEach(el => {
+      document.querySelectorAll('input:not([type=range]), textarea, select').forEach(el => {
         el.addEventListener('mouseenter', () => cursor.style.opacity = '0');
         el.addEventListener('mouseleave', () => cursor.style.opacity = '1');
       });
